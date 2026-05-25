@@ -5,7 +5,6 @@ import io.opentracing.Span;
 import io.opentracing.Tracer;
 import lombok.AllArgsConstructor;
 import org.apiguardian.api.API;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
 /**
@@ -18,7 +17,6 @@ public final class DefaultActivation implements Activation {
 
     @Override
     public Scope activate(final Tracer tracer, final Span span) {
-        return tracer.activateSpan(span);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

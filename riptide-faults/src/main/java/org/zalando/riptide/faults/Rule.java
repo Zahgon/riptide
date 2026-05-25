@@ -3,9 +3,7 @@ package org.zalando.riptide.faults;
 import lombok.AllArgsConstructor;
 import lombok.With;
 import org.apiguardian.api.API;
-
 import java.util.function.Predicate;
-
 import static lombok.AccessLevel.PRIVATE;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.zalando.riptide.faults.Predicates.alwaysFalse;
@@ -23,23 +21,22 @@ public final class Rule<T> implements Predicate<T> {
 
     @Override
     public boolean test(final T input) {
-        return include.test(input) && !exclude.test(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> Rule<T> of() {
-        return of(alwaysTrue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> Rule<T> of(final Predicate<T> predicate) {
-        return of(predicate, alwaysFalse());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Rule<T> include(final Predicate<T> predicate) {
-        return withInclude(include.and(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Rule<T> exclude(final Predicate<T> predicate) {
-        return withExclude(exclude.or(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

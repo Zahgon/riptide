@@ -1,9 +1,7 @@
 package org.zalando.riptide.failsafe;
 
 import com.google.common.base.CharMatcher;
-
 import java.time.Duration;
-
 import static java.lang.Long.parseLong;
 
 final class SecondsDelayParser implements DelayParser {
@@ -12,15 +10,10 @@ final class SecondsDelayParser implements DelayParser {
 
     @Override
     public Duration parse(final String value) {
-        if (isInteger(value)) {
-            return Duration.ofSeconds(parseLong(value));
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isInteger(final String value) {
         return digit.matchesAllOf(value) && !value.isEmpty();
     }
-
 }

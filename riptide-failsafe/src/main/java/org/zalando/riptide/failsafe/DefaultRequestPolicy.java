@@ -11,9 +11,7 @@ final class DefaultRequestPolicy implements RequestPolicy {
     private final Policy<ClientHttpResponse> policy;
 
     @Override
-    public Policy<ClientHttpResponse> prepare(
-            final RequestArguments arguments) {
-        return policy;
+    public Policy<ClientHttpResponse> prepare(final RequestArguments arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -8,10 +8,12 @@ final class EndOfStreamAwareInputStream extends FilterInputStream {
 
     @FunctionalInterface
     interface Closer {
+
         void close(InputStream original, boolean endOfStreamDetected) throws IOException;
     }
 
     private final Closer closer;
+
     private boolean endOfStreamDetected;
 
     EndOfStreamAwareInputStream(final InputStream in, final Closer closer) {
@@ -21,30 +23,28 @@ final class EndOfStreamAwareInputStream extends FilterInputStream {
 
     @Override
     public int read() throws IOException {
-        return detectEndOfStream(super.read());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read(final byte[] b) throws IOException {
-        return detectEndOfStream(super.read(b));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read(final byte[] b, final int off, final int len) throws IOException {
-        return detectEndOfStream(super.read(b, off, len));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int detectEndOfStream(final int read) {
         if (read == -1) {
             endOfStreamDetected = true;
         }
-
         return read;
     }
 
     @Override
     public void close() throws IOException {
-        closer.close(in, endOfStreamDetected);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

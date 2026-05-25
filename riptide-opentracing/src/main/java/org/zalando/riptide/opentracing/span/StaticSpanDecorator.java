@@ -4,9 +4,7 @@ import io.opentracing.Span;
 import lombok.AllArgsConstructor;
 import org.apiguardian.api.API;
 import org.zalando.riptide.RequestArguments;
-
 import java.util.Map;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
 /**
@@ -20,7 +18,6 @@ public final class StaticSpanDecorator implements SpanDecorator {
 
     @Override
     public void onRequest(final Span span, final RequestArguments arguments) {
-        tags.forEach(span::setTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

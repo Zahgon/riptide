@@ -18,23 +18,12 @@ final class DefaultCapture<T> implements Capture<T> {
 
     @Override
     public void capture(@Nullable final T result) {
-        final boolean captured = reference.compareAndSet(null, Optional.ofNullable(result));
-
-        if (!captured) {
-            throw new IllegalStateException("Already captured");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("OptionalAssignedToNull")
     public T retrieve() {
-        @Nullable final Optional<T> value = reference.get();
-
-        if (value == null) {
-            throw new CaptureException();
-        }
-
-        return value.orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

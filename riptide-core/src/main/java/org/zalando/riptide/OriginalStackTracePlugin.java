@@ -1,9 +1,7 @@
 package org.zalando.riptide;
 
 import org.apiguardian.api.API;
-
 import java.util.function.Supplier;
-
 import static com.google.common.base.Suppliers.memoize;
 import static com.google.common.collect.ObjectArrays.concat;
 import static org.apiguardian.api.API.Status.STABLE;
@@ -27,15 +25,7 @@ public final class OriginalStackTracePlugin implements Plugin {
 
     @Override
     public RequestExecution aroundAsync(final RequestExecution execution) {
-        return arguments -> {
-            final Supplier<StackTraceElement[]> original = keepOriginalStackTrace();
-
-            return execution.execute(arguments.withAttribute(STACK, original))
-                    .exceptionally(partially(cause -> {
-                        cause.setStackTrace(join(cause, original.get()));
-                        throw cause;
-                    }));
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private StackTraceElement[] join(final Throwable throwable, final StackTraceElement[] original) {
@@ -53,5 +43,4 @@ public final class OriginalStackTracePlugin implements Plugin {
     private Supplier<StackTraceElement[]> keepOriginalStackTrace() {
         return memoize(new Exception()::getStackTrace);
     }
-
 }

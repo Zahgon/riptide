@@ -3,10 +3,8 @@ package org.zalando.riptide.capture;
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.fauxpas.ThrowingConsumer;
-
 import javax.annotation.Nullable;
 import java.util.function.Function;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 @API(status = STABLE)
@@ -18,16 +16,15 @@ public interface Capture<T> extends ThrowingConsumer<T, RuntimeException>, Funct
 
     @Override
     default void tryAccept(@Nullable final T result) {
-        capture(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default T apply(final ClientHttpResponse response) {
-        return retrieve();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> Capture<T> empty() {
-        return new DefaultCapture<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -8,12 +8,10 @@ final class EmptyInputStream extends InputStream {
     static final InputStream EMPTY = new EmptyInputStream();
 
     private EmptyInputStream() {
-
     }
 
     @Override
     public int read() throws IOException {
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

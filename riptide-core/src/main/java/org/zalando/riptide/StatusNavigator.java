@@ -2,7 +2,6 @@ package org.zalando.riptide;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.client.ClientHttpResponse;
-
 import java.io.IOException;
 
 /**
@@ -14,7 +13,6 @@ enum StatusNavigator implements EqualityNavigator<HttpStatus> {
 
     @Override
     public HttpStatus attributeOf(final ClientHttpResponse response) throws IOException {
-        return HttpStatus.resolve(response.getStatusCode().value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

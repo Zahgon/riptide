@@ -10,17 +10,16 @@ final class NonFinishingSpan extends ForwardingSpan {
 
     @Override
     protected Span delegate() {
-        return span;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void finish() {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void finish(final long finishMicros) {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

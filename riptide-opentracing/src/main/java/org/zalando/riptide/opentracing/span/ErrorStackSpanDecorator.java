@@ -4,10 +4,8 @@ import com.google.common.annotations.VisibleForTesting;
 import io.opentracing.Span;
 import io.opentracing.log.Fields;
 import org.zalando.riptide.RequestArguments;
-
 import javax.annotation.Nullable;
 import java.io.PrintWriter;
-
 import static java.util.Collections.singletonMap;
 import static org.zalando.riptide.OriginalStackTracePlugin.STACK;
 
@@ -22,11 +20,7 @@ public final class ErrorStackSpanDecorator implements SpanDecorator {
 
     @Override
     public void onError(final Span span, final RequestArguments arguments, final Throwable error) {
-        final String stack = arguments.getAttribute(STACK)
-                .map(original -> renderer.render(error, original.get()))
-                .orElseGet(() -> renderer.render(error));
-
-        span.log(singletonMap(Fields.STACK, stack));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
@@ -35,7 +29,7 @@ public final class ErrorStackSpanDecorator implements SpanDecorator {
         private final StackTraceElement[] empty = new StackTraceElement[0];
 
         String render(final Throwable throwable) {
-            return render(throwable, empty);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -43,9 +37,7 @@ public final class ErrorStackSpanDecorator implements SpanDecorator {
          * @param throwable the error
          */
         String render(final Throwable throwable, final StackTraceElement[] original) {
-            final StringBuilder output = new StringBuilder(2048);
-            printStackTrace(throwable, original, output);
-            return output.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void printStackTrace(final Throwable throwable, final StringBuilder output) {
@@ -56,9 +48,8 @@ public final class ErrorStackSpanDecorator implements SpanDecorator {
             output.append(throwable).append("\n");
             print(throwable.getStackTrace(), output);
             print(original, output);
-
-            @Nullable final Throwable cause = throwable.getCause();
-
+            @Nullable
+            final Throwable cause = throwable.getCause();
             if (cause != null) {
                 output.append("Caused by: ");
                 printStackTrace(cause, output);
@@ -70,7 +61,5 @@ public final class ErrorStackSpanDecorator implements SpanDecorator {
                 output.append("\tat ").append(element.toString()).append("\n");
             }
         }
-
     }
-
 }

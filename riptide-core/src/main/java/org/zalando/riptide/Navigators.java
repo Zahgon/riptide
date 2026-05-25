@@ -4,7 +4,6 @@ import org.apiguardian.api.API;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatus.Series;
 import org.springframework.http.MediaType;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 /**
@@ -16,7 +15,6 @@ import static org.apiguardian.api.API.Status.STABLE;
 public final class Navigators {
 
     private Navigators() {
-
     }
 
     /**
@@ -26,7 +24,7 @@ public final class Navigators {
      * @see Series
      */
     public static Navigator<Series> series() {
-        return SeriesNavigator.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +35,7 @@ public final class Navigators {
      * @see #statusCode()
      */
     public static Navigator<HttpStatus> status() {
-        return StatusNavigator.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +46,7 @@ public final class Navigators {
      * @see #status()
      */
     public static Navigator<Integer> statusCode() {
-        return StatusCodeNavigator.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +60,7 @@ public final class Navigators {
      * @see #statusCode()
      */
     public static Navigator<String> reasonPhrase() {
-        return ReasonPhraseNavigator.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +70,6 @@ public final class Navigators {
      * @see MediaType
      */
     public static Navigator<MediaType> contentType() {
-        return ContentTypeNavigator.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

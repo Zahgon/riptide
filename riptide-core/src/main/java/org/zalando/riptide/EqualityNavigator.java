@@ -2,11 +2,9 @@ package org.zalando.riptide;
 
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
-
 import javax.annotation.Nullable;
 import java.io.IOException;
 import java.util.Optional;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 @API(status = STABLE)
@@ -25,12 +23,10 @@ public interface EqualityNavigator<A> extends Navigator<A> {
 
     @Override
     default Optional<Route> navigate(final ClientHttpResponse response, final RoutingTree<A> tree) throws IOException {
-        @Nullable final A attribute = attributeOf(response);
-        return navigate(attribute, tree);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Optional<Route> navigate(@Nullable final A attribute, final RoutingTree<A> tree) throws IOException {
-        return attribute == null ? tree.getWildcard() : tree.get(attribute);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,9 +1,7 @@
 package org.zalando.riptide;
 
 import org.apiguardian.api.API;
-
 import javax.annotation.Nullable;
-
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
 
@@ -14,11 +12,11 @@ import static org.apiguardian.api.API.Status.STABLE;
  *
  * @param <A> generic attribute type
  */
-
 @API(status = STABLE)
 public final class Binding<A> {
 
     private final A attribute;
+
     private final Route route;
 
     private Binding(@Nullable final A attribute, final Route route) {
@@ -28,11 +26,11 @@ public final class Binding<A> {
 
     @Nullable
     public A getAttribute() {
-        return attribute;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Route getRoute() {
-        return route;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +45,6 @@ public final class Binding<A> {
      */
     @API(status = INTERNAL)
     public static <A> Binding<A> create(@Nullable final A attribute, final Route route) {
-        return new Binding<>(attribute, route);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

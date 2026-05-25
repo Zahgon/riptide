@@ -6,7 +6,6 @@ import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.http.client.ClientHttpRequestFactory;
 import org.zalando.riptide.auth.AuthorizationProvider;
 import org.zalando.riptide.autoconfigure.RiptideProperties.Client;
-
 import static org.springframework.beans.factory.support.BeanDefinitionBuilder.genericBeanDefinition;
 import static org.zalando.riptide.autoconfigure.RiptideTestAutoConfiguration.REST_TEMPLATE_BEAN_NAME;
 import static org.zalando.riptide.autoconfigure.RiptideTestAutoConfiguration.SERVER_BEAN_NAME;
@@ -16,11 +15,12 @@ import static org.zalando.riptide.autoconfigure.RiptideTestAutoConfiguration.SER
 class TestRiptideRegistrar implements RiptideRegistrar {
 
     private final Registry registry;
+
     private final RiptideProperties properties;
 
     @Override
     public void register() {
-        properties.getClients().forEach(this::register);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void register(final String id, final Client client) {
@@ -31,11 +31,8 @@ class TestRiptideRegistrar implements RiptideRegistrar {
             factory.setFactoryMethodOnBean("getRequestFactory", REST_TEMPLATE_BEAN_NAME);
             return factory;
         });
-
         if (client.getAuth().getEnabled()) {
-            registry.registerIfAbsent(id, AuthorizationProvider.class, () ->
-                    genericBeanDefinition(MockAuthorizationProvider.class));
+            registry.registerIfAbsent(id, AuthorizationProvider.class, () -> genericBeanDefinition(MockAuthorizationProvider.class));
         }
     }
-
 }

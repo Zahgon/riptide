@@ -6,7 +6,6 @@ import org.apache.hc.core5.http.HttpRequestInterceptor;
 import org.apache.hc.core5.http.protocol.HttpContext;
 import org.apiguardian.api.API;
 import org.zalando.opentracing.flowid.Flow;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 /**
@@ -24,6 +23,6 @@ public final class FlowHttpRequestInterceptor implements HttpRequestInterceptor 
 
     @Override
     public void process(HttpRequest httpRequest, EntityDetails entityDetails, HttpContext httpContext) {
-        flow.writeTo(httpRequest::addHeader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

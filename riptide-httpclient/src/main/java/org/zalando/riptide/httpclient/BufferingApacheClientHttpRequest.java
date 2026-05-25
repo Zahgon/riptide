@@ -11,7 +11,6 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.ClientHttpRequest;
 import org.springframework.http.client.ClientHttpResponse;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.io.ByteArrayOutputStream;
@@ -26,60 +25,51 @@ import java.util.Optional;
 final class BufferingApacheClientHttpRequest implements ClientHttpRequest {
 
     private final HttpHeaders headers = new HttpHeaders();
+
     private final ByteArrayOutputStream output = new ByteArrayOutputStream(1024);
 
     private final HttpClient client;
+
     private final HttpUriRequest request;
 
     @Override
     @Nonnull
     public HttpMethod getMethod() {
-        return HttpMethod.valueOf(request.getMethod());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
     public URI getURI() {
-        try {
-            return request.getUri();
-        } catch (URISyntaxException e) {
-            throw new IllegalArgumentException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
     public Map<String, Object> getAttributes() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
     public HttpHeaders getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
     public OutputStream getBody() {
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Nonnull
     public ClientHttpResponse execute() throws IOException {
-        Headers.writeHeaders(headers, request);
-        request.setEntity(new ByteArrayEntity(output.toByteArray(), toContentType(headers.getContentType())));
-
-        final HttpResponse response = client.executeOpen(null, request, null);
-        return new ApacheClientHttpResponse(response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
     private ContentType toContentType(@Nullable MediaType mediaType) {
-        return Optional.ofNullable(mediaType)
-                .map(ContentTypeConverter::toContentType)
-                .orElse(null);
+        return Optional.ofNullable(mediaType).map(ContentTypeConverter::toContentType).orElse(null);
     }
-
 }

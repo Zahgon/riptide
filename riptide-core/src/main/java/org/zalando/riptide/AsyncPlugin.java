@@ -1,9 +1,7 @@
 package org.zalando.riptide;
 
 import lombok.AllArgsConstructor;
-
 import java.util.concurrent.Executor;
-
 import static java.util.concurrent.CompletableFuture.supplyAsync;
 import static java.util.function.Function.identity;
 import static org.zalando.fauxpas.FauxPas.throwingSupplier;
@@ -15,9 +13,6 @@ final class AsyncPlugin implements Plugin {
 
     @Override
     public RequestExecution aroundAsync(final RequestExecution execution) {
-        return arguments ->
-                supplyAsync(throwingSupplier(() -> execution.execute(arguments)), executor)
-                .thenCompose(identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

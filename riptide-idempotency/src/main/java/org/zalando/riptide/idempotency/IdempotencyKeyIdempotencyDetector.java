@@ -2,7 +2,6 @@ package org.zalando.riptide.idempotency;
 
 import org.apiguardian.api.API;
 import org.zalando.riptide.RequestArguments;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
 /**
@@ -13,8 +12,6 @@ public final class IdempotencyKeyIdempotencyDetector implements IdempotencyDetec
 
     @Override
     public Decision test(final RequestArguments arguments, final Test root) {
-        return arguments.getHeaders().containsKey("Idempotency-Key") ?
-                Decision.ACCEPT : Decision.NEUTRAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

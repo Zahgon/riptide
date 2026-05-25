@@ -12,7 +12,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.zalando.opentracing.flowid.Flow;
-
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
 
@@ -25,16 +24,13 @@ import static org.apiguardian.api.API.Status.STABLE;
 @API(status = STABLE)
 @AutoConfiguration
 @ConditionalOnBean(Tracer.class)
-@AutoConfigureAfter(name = {
-        "org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration",
-        "io.opentracing.contrib.spring.web.starter.ServerTracingAutoConfiguration"
-})
+@AutoConfigureAfter(name = { "org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration", "io.opentracing.contrib.spring.web.starter.ServerTracingAutoConfiguration" })
 public class OpenTracingFlowIdAutoConfiguration {
 
     @API(status = INTERNAL)
     @Bean
     public Flow flow(final Tracer tracer) {
-        return Flow.create(tracer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @API(status = INTERNAL)
@@ -47,9 +43,7 @@ public class OpenTracingFlowIdAutoConfiguration {
         @Bean
         @ConditionalOnMissingBean(FlowHttpRequestInterceptor.class)
         public FlowHttpRequestInterceptor flowHttpRequestInterceptor(final Flow flow) {
-            return new FlowHttpRequestInterceptor(flow);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

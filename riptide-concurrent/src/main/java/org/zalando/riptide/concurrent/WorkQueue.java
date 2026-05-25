@@ -1,7 +1,6 @@
 package org.zalando.riptide.concurrent;
 
 import lombok.AllArgsConstructor;
-
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -26,49 +25,31 @@ import java.util.concurrent.atomic.AtomicInteger;
 final class WorkQueue<E> extends ForwardingBlockingQueue<E> {
 
     private final AtomicInteger idleWorkers = new AtomicInteger();
+
     private final BlockingQueue<E> delegate;
 
     @Override
     protected BlockingQueue<E> delegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean offer(final E element) {
-        if (idleWorkers.get() == 0) {
-            return false;
-        }
-
-        return super.offer(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean add(final E element) {
-        return super.offer(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public E take() throws InterruptedException {
-        idleWorkers.incrementAndGet();
-
-        try {
-            return super.take();
-        } finally {
-            idleWorkers.decrementAndGet();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public E poll(final long timeout, final TimeUnit unit)
-            throws InterruptedException {
-
-        idleWorkers.incrementAndGet();
-
-        try {
-            return super.poll(timeout, unit);
-        } finally {
-            idleWorkers.decrementAndGet();
-        }
+    public E poll(final long timeout, final TimeUnit unit) throws InterruptedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -2,12 +2,10 @@ package org.zalando.riptide.failsafe;
 
 import com.google.common.base.CharMatcher;
 import lombok.AllArgsConstructor;
-
 import javax.annotation.Nullable;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
-
 import static java.lang.Long.parseLong;
 import static java.time.Duration.between;
 import static java.time.Instant.now;
@@ -18,6 +16,7 @@ final class EpochSecondsDelayParser implements DelayParser {
     private final CharMatcher digit = CharMatcher.inRange('0', '9').precomputed();
 
     private final Clock clock;
+
     private final Duration threshold;
 
     EpochSecondsDelayParser(final Clock clock) {
@@ -27,19 +26,7 @@ final class EpochSecondsDelayParser implements DelayParser {
 
     @Override
     public Duration parse(final String value) {
-        final Instant instant = parseDate(value);
-
-        if (instant == null) {
-            return null;
-        }
-
-        final Duration duration = between(now(clock), instant);
-
-        if (duration.compareTo(threshold) > 0) {
-            return duration;
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
@@ -48,12 +35,10 @@ final class EpochSecondsDelayParser implements DelayParser {
             final long epochSecond = parseLong(value);
             return Instant.ofEpochSecond(epochSecond);
         }
-
         return null;
     }
 
     private boolean isInteger(final String value) {
         return digit.matchesAllOf(value) && !value.isEmpty();
     }
-
 }

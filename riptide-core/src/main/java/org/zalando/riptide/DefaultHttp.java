@@ -1,18 +1,19 @@
 package org.zalando.riptide;
 
 import org.springframework.http.HttpMethod;
-
 import java.net.URI;
 import java.util.Arrays;
 import java.util.function.Supplier;
-
 import static java.util.Objects.requireNonNull;
 
 final class DefaultHttp implements Http {
 
     private final RequestExecution network;
+
     private final Supplier<URI> baseUrl;
+
     private final RequestArguments arguments;
+
     private final Plugin plugin;
 
     DefaultHttp(final IO io, final Supplier<URI> baseUrl, final UrlResolution resolution, final Plugin plugin) {
@@ -24,150 +25,140 @@ final class DefaultHttp implements Http {
 
     @Override
     public final AttributeStage get(final String uriTemplate, final Object... urlVariables) {
-        return execute(HttpMethod.GET, uriTemplate, urlVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage get(final URI uri) {
-        return execute(HttpMethod.GET, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage get() {
-        return execute(HttpMethod.GET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage head(final String uriTemplate, final Object... urlVariables) {
-        return execute(HttpMethod.HEAD, uriTemplate, urlVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage head(final URI uri) {
-        return execute(HttpMethod.HEAD, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage head() {
-        return execute(HttpMethod.HEAD);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage post(final String uriTemplate, final Object... urlVariables) {
-        return execute(HttpMethod.POST, uriTemplate, urlVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage post(final URI uri) {
-        return execute(HttpMethod.POST, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage post() {
-        return execute(HttpMethod.POST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage put(final String uriTemplate, final Object... urlVariables) {
-        return execute(HttpMethod.PUT, uriTemplate, urlVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage put(final URI uri) {
-        return execute(HttpMethod.PUT, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage put() {
-        return execute(HttpMethod.PUT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage patch(final String uriTemplate, final Object... urlVariables) {
-        return execute(HttpMethod.PATCH, uriTemplate, urlVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage patch(final URI uri) {
-        return execute(HttpMethod.PATCH, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage patch() {
-        return execute(HttpMethod.PATCH);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage delete(final String uriTemplate, final Object... urlVariables) {
-        return execute(HttpMethod.DELETE, uriTemplate, urlVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage delete(final URI uri) {
-        return execute(HttpMethod.DELETE, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage delete() {
-        return execute(HttpMethod.DELETE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage options(final String uriTemplate, final Object... urlVariables) {
-        return execute(HttpMethod.OPTIONS, uriTemplate, urlVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage options(final URI uri) {
-        return execute(HttpMethod.OPTIONS, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage options() {
-        return execute(HttpMethod.OPTIONS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage trace(final String uriTemplate, final Object... urlVariables) {
-        return execute(HttpMethod.TRACE, uriTemplate, urlVariables);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage trace(final URI uri) {
-        return execute(HttpMethod.TRACE, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AttributeStage trace() {
-        return execute(HttpMethod.TRACE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AttributeStage execute(final HttpMethod method, final String uriTemplate, final Object... uriVariables) {
-        return execute(arguments
-                .withMethod(method)
-                .withBaseUrl(baseUrl.get())
-                .withUriTemplate(uriTemplate)
-                .replaceUriVariables(Arrays.asList(uriVariables)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AttributeStage execute(final HttpMethod method, final URI uri) {
-        return execute(arguments
-                .withMethod(method)
-                .withBaseUrl(baseUrl.get())
-                .withUri(uri));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AttributeStage execute(final HttpMethod method) {
-        return execute(arguments
-                .withMethod(method)
-                .withBaseUrl(baseUrl.get()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AttributeStage execute(final RequestArguments arguments) {
         return new Requester(network, arguments, plugin);
     }
-
 }

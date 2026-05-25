@@ -3,9 +3,7 @@ package org.zalando.riptide.idempotency;
 import org.apiguardian.api.API;
 import org.springframework.http.HttpMethod;
 import org.zalando.riptide.RequestArguments;
-
 import java.util.Set;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.springframework.http.HttpMethod.DELETE;
 import static org.springframework.http.HttpMethod.GET;
@@ -20,15 +18,11 @@ import static org.springframework.http.HttpMethod.TRACE;
  */
 @API(status = EXPERIMENTAL)
 public final class DefaultIdempotencyDetector implements IdempotencyDetector {
+
     private final Set<HttpMethod> ACCEPTED_METHODS = Set.of(DELETE, GET, HEAD, OPTIONS, PUT, TRACE);
 
     @Override
     public Decision test(final RequestArguments arguments, final Test root) {
-        if (ACCEPTED_METHODS.contains(arguments.getMethod())) {
-            return Decision.ACCEPT;
-        }
-
-        return Decision.NEUTRAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

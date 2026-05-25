@@ -7,11 +7,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.HttpResponseException;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Arrays;
-
 import static java.util.Optional.ofNullable;
 import static lombok.AccessLevel.PRIVATE;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
@@ -27,21 +25,11 @@ public final class RetryAfterDelayFunction implements ContextualSupplier<ClientH
     private final DelayParser parser;
 
     public RetryAfterDelayFunction(final Clock clock) {
-        this(new CompositeDelayParser(Arrays.asList(
-                new SecondsDelayParser(),
-                new HttpDateDelayParser(clock)
-        )));
+        this(new CompositeDelayParser(Arrays.asList(new SecondsDelayParser(), new HttpDateDelayParser(clock))));
     }
 
     @Override
     public Duration get(final ExecutionContext<ClientHttpResponse> context) {
-        return ofNullable(context)
-                .map(ExecutionContext::getLastException)
-                .filter(HttpResponseException.class::isInstance)
-                .map(HttpResponseException.class::cast)
-                .map(response -> response.getResponseHeaders().getFirst("Retry-After"))
-                .map(parser::parse)
-                .orElse(Duration.ofMinutes(-1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

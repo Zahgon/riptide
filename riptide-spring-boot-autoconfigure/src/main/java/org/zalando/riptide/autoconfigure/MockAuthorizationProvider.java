@@ -6,7 +6,6 @@ final class MockAuthorizationProvider implements AuthorizationProvider {
 
     @Override
     public String get() {
-        return "Bearer fake-test-token";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

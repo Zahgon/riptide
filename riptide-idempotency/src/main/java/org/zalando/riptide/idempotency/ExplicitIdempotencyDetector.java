@@ -3,7 +3,6 @@ package org.zalando.riptide.idempotency;
 import org.apiguardian.api.API;
 import org.zalando.riptide.Attributes;
 import org.zalando.riptide.RequestArguments;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.zalando.riptide.Attributes.IDEMPOTENT;
 
@@ -14,16 +13,11 @@ import static org.zalando.riptide.Attributes.IDEMPOTENT;
 public final class ExplicitIdempotencyDetector implements IdempotencyDetector {
 
     @Override
-    public Decision test(
-            final RequestArguments arguments,
-            final Test root) {
-        return arguments.getAttribute(IDEMPOTENT)
-                .map(this::translate)
-                .orElse(Decision.NEUTRAL);
+    public Decision test(final RequestArguments arguments, final Test root) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Decision translate(final boolean idempotent) {
         return idempotent ? Decision.ACCEPT : Decision.DENY;
     }
-
 }

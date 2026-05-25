@@ -10,12 +10,10 @@ import org.springframework.beans.factory.support.AutowireCandidateQualifier;
 import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.beans.factory.support.ManagedList;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
-
 import static org.zalando.riptide.autoconfigure.Name.name;
 
 @AllArgsConstructor
@@ -25,46 +23,31 @@ final class Registry {
     private final BeanDefinitionRegistry registry;
 
     String registerIfAbsent(final String id, final Class<?> suffix, final Supplier<BeanDefinitionBuilder> factory) {
-        return registerIfAbsent(name(id, suffix), factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String registerIfAbsent(final Name name, final Supplier<BeanDefinitionBuilder> factory) {
-        return find(name).orElseGet(() -> {
-            final AbstractBeanDefinition definition = factory.get().getBeanDefinition();
-
-            name.getId().ifPresent(id ->
-                    definition.addQualifier(new AutowireCandidateQualifier(Qualifier.class, id)));
-
-            final String beanName = name.toNormalizedString();
-            log.debug("Registering [{}]", beanName);
-            registry.registerBeanDefinition(beanName, definition);
-            return beanName;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Optional<BeanReference> findRef(final String id, final Class<?>... types) {
-        return find(id, types).map(Registry::ref);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Optional<String> find(final String id, final Class<?>... types) {
-        return find(name(id, types));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Optional<String> find(final Name name) {
-        return name.getAlternatives().stream()
-                .filter(registry::isBeanNameInUse)
-                .findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static BeanReference ref(final String beanName) {
-        return new RuntimeBeanReference(beanName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     public static <T> List<T> list(final T... elements) {
-        final ManagedList<T> list = new ManagedList<>();
-        Collections.addAll(list, elements);
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

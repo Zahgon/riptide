@@ -10,7 +10,6 @@ import tools.jackson.core.JsonParser;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.type.TypeFactory;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.io.IOException;
@@ -20,7 +19,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import static org.zalando.fauxpas.FauxPas.throwingRunnable;
 import static org.zalando.riptide.stream.Streams.APPLICATION_JSON_SEQ;
 
@@ -28,23 +26,17 @@ import static org.zalando.riptide.stream.Streams.APPLICATION_JSON_SEQ;
 final class StreamConverter<T> implements GenericHttpMessageConverter<Stream<T>> {
 
     private final JsonMapper mapper;
+
     private final List<MediaType> supportedMediaTypes;
 
     @Override
     public boolean canRead(final Class<?> clazz, @Nullable final MediaType mediaType) {
-        // we only support generics
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canRead(final Type type, @Nullable final Class<?> contextClass, @Nullable final MediaType mediaType) {
-        final JavaType javaType = getJavaType(type, contextClass);
-
-        if (Stream.class.isAssignableFrom(javaType.getRawClass())) {
-            return canRead(mediaType);
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean canRead(@Nullable final MediaType mediaType) {
@@ -54,23 +46,19 @@ final class StreamConverter<T> implements GenericHttpMessageConverter<Stream<T>>
     @Override
     @Nonnull
     public List<MediaType> getSupportedMediaTypes() {
-        return Collections.unmodifiableList(supportedMediaTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Nonnull
-    public Stream<T> read(final Class<? extends Stream<T>> clazz, final HttpInputMessage inputMessage)
-            throws HttpMessageNotReadableException {
-        // we only support generics
-        throw new UnsupportedOperationException();
+    public Stream<T> read(final Class<? extends Stream<T>> clazz, final HttpInputMessage inputMessage) throws HttpMessageNotReadableException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Nonnull
-    public Stream<T> read(final Type type, @Nullable final Class<?> contextClass, final HttpInputMessage inputMessage)
-            throws HttpMessageNotReadableException {
-        final JavaType javaType = getJavaType(type, contextClass);
-        return read(javaType, inputMessage);
+    public Stream<T> read(final Type type, @Nullable final Class<?> contextClass, final HttpInputMessage inputMessage) throws HttpMessageNotReadableException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JavaType getJavaType(final Type type, @Nullable final Class<?> contextClass) {
@@ -102,25 +90,21 @@ final class StreamConverter<T> implements GenericHttpMessageConverter<Stream<T>>
 
     @Override
     public boolean canWrite(final Class<?> clazz, @Nullable final MediaType mediaType) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // @Override since 4.2
     public boolean canWrite(@Nullable final Type type, final Class<?> clazz, @Nullable final MediaType mediaType) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(final Stream<T> t, @Nullable final MediaType mediaType, final HttpOutputMessage message) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // @Override since 4.2
-    public void write(final Stream<T> t,
-                      @Nullable final Type type,
-                      @Nullable final MediaType mediaType,
-                      final HttpOutputMessage message) {
-        throw new UnsupportedOperationException();
+    public void write(final Stream<T> t, @Nullable final Type type, @Nullable final MediaType mediaType, final HttpOutputMessage message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

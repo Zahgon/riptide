@@ -26,7 +26,6 @@ import org.zalando.riptide.autoconfigure.RiptideProperties.CertificatePinning.Ke
 import org.zalando.riptide.autoconfigure.RiptideProperties.Client;
 import org.zalando.riptide.autoconfigure.RiptideProperties.Connections;
 import org.zalando.riptide.autoconfigure.RiptideProperties.SslBundleUsage;
-
 import javax.annotation.Nullable;
 import javax.net.ssl.SSLContext;
 import java.io.FileNotFoundException;
@@ -37,7 +36,6 @@ import java.security.GeneralSecurityException;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
-
 import static java.lang.String.format;
 
 @SuppressWarnings("unused")
@@ -45,149 +43,59 @@ import static java.lang.String.format;
 final class HttpClientFactory {
 
     private HttpClientFactory() {
-
     }
 
-    public static HttpClientConnectionManager createHttpClientConnectionManager(final Client client)
-            throws GeneralSecurityException, IOException {
-
-        final Connections connections = client.getConnections();
-
-        final PoolingHttpClientConnectionManager manager = new PoolingHttpClientConnectionManager(
-                RegistryBuilder.<ConnectionSocketFactory>create()
-                        .register("http", PlainConnectionSocketFactory.getSocketFactory())
-                        .register("https", new SSLConnectionSocketFactory(createSSLContext(client)))
-                        .build());
-
-        manager.setMaxTotal(connections.getMaxTotal());
-        manager.setDefaultMaxPerRoute(connections.getMaxPerRoute());
-
-        return manager;
+    public static HttpClientConnectionManager createHttpClientConnectionManager(final Client client) throws GeneralSecurityException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HttpClientConnectionManager createHttpClientConnectionManagerWithSslBundle(final Client client, final String clientId, final SslBundles sslBundles) {
-
-        final Connections connections = client.getConnections();
-
-        final PoolingHttpClientConnectionManager manager = new PoolingHttpClientConnectionManager(
-            RegistryBuilder.<ConnectionSocketFactory>create()
-                .register("http", PlainConnectionSocketFactory.getSocketFactory())
-                .register("https", new SSLConnectionSocketFactory(createSslContextFromSslBundle(client, clientId, sslBundles)))
-                .build());
-
-        manager.setMaxTotal(connections.getMaxTotal());
-        manager.setDefaultMaxPerRoute(connections.getMaxPerRoute());
-
-        return manager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static CloseableHttpClient createHttpClient(final Client client,
-                                                       final List<HttpRequestInterceptor> firstRequestInterceptors,
-                                                       final PoolingHttpClientConnectionManager connectionManager,
-                                                       @Nullable final HttpClientCustomizer customizer,
-                                                       @Nullable final Object cacheStorage) {
-
-        final Caching caching = client.getCaching();
-        final HttpClientBuilder builder = caching.getEnabled() ?
-                configureCaching(caching, cacheStorage) :
-                HttpClientBuilder.create();
-
-        final Connections connections = client.getConnections();
-
-        final ConnectionConfig connectionConfig = ConnectionConfig.custom()
-                .setConnectTimeout(connections.getConnectTimeout().toTimeout())
-                .setSocketTimeout(connections.getSocketTimeout().toTimeout())
-                .build();
-
-        connectionManager.setDefaultConnectionConfig(connectionConfig);
-
-        firstRequestInterceptors.forEach(builder::addRequestInterceptorFirst);
-
-        final RequestConfig reqConfig = RequestConfig.custom()
-                .setConnectionRequestTimeout(connections.getLeaseRequestTimeout().toTimeout())
-                .build();
-
-        builder.setConnectionManager(connectionManager)
-                .setDefaultRequestConfig(reqConfig)
-                .disableAutomaticRetries();
-
-        Optional.ofNullable(customizer).ifPresent(customize(builder));
-
-        return builder.build();
+    public static CloseableHttpClient createHttpClient(final Client client, final List<HttpRequestInterceptor> firstRequestInterceptors, final PoolingHttpClientConnectionManager connectionManager, @Nullable final HttpClientCustomizer customizer, @Nullable final Object cacheStorage) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static HttpClientBuilder configureCaching(final Caching caching,
-                                                      @Nullable final Object cacheStorage) {
+    private static HttpClientBuilder configureCaching(final Caching caching, @Nullable final Object cacheStorage) {
         final Heuristic heuristic = caching.getHeuristic();
-
-        final CacheConfig.Builder config = CacheConfig.custom()
-                .setSharedCache(caching.getShared())
-                .setMaxObjectSize(caching.getMaxObjectSize())
-                .setMaxCacheEntries(caching.getMaxCacheEntries());
-
+        final CacheConfig.Builder config = CacheConfig.custom().setSharedCache(caching.getShared()).setMaxObjectSize(caching.getMaxObjectSize()).setMaxCacheEntries(caching.getMaxCacheEntries());
         if (heuristic.getEnabled()) {
             config.setHeuristicCachingEnabled(true);
             config.setHeuristicCoefficient(heuristic.getCoefficient());
             config.setHeuristicDefaultLifetime(heuristic.getDefaultLifeTime().toTimeValue());
         }
-
         @Hack("return cast tricks classloader in case of missing httpclient-cache")
-        CachingHttpClientBuilder builder = CachingHttpClients.custom()
-                .setCacheConfig(config.build())
-                .setHttpCacheStorage((HttpCacheStorage) cacheStorage)
-                .setCacheDir(Optional.ofNullable(caching.getDirectory())
-                        .map(Path::toFile)
-                        .orElse(null));
+        CachingHttpClientBuilder builder = CachingHttpClients.custom().setCacheConfig(config.build()).setHttpCacheStorage((HttpCacheStorage) cacheStorage).setCacheDir(Optional.ofNullable(caching.getDirectory()).map(Path::toFile).orElse(null));
         return HttpClientBuilder.class.cast(builder);
     }
 
     private static SSLContext createSSLContext(final Client client) throws GeneralSecurityException, IOException {
         final CertificatePinning pinning = client.getCertificatePinning();
-
         if (pinning.getEnabled()) {
             final Keystore keystore = pinning.getKeystore();
             final String path = keystore.getPath();
             final String password = keystore.getPassword();
-
             final URL resource = HttpClientFactory.class.getClassLoader().getResource(path);
-
             if (resource == null) {
                 throw new FileNotFoundException(format("Keystore [%s] not found.", path));
             }
-
             try {
-                return SSLContexts.custom()
-                        .loadTrustMaterial(resource, password == null ? null : password.toCharArray())
-                        .build();
+                return SSLContexts.custom().loadTrustMaterial(resource, password == null ? null : password.toCharArray()).build();
             } catch (final Exception e) {
-                log.error("Error loading keystore [{}]:", path,
-                        e); // log full exception, bean initialization code swallows it
+                log.error("Error loading keystore [{}]:", path, // log full exception, bean initialization code swallows it
+                e);
                 throw e;
             }
         }
-
         return SSLContexts.createDefault();
     }
 
     protected static SSLContext createSslContextFromSslBundle(final Client client, final String clientId, final SslBundles sslBundles) {
-        final SslBundleUsage sslBundleUsage = client.getSslBundleUsage();
-        if(sslBundleUsage.getEnabled()) {
-            final String bundleId = Optional.ofNullable(sslBundleUsage.getSslBundleId()).orElse(clientId);
-            try {
-                return sslBundles
-                    .getBundle(bundleId)
-                    .createSslContext();
-            } catch (final Exception e) {
-                log.error("Error loading ssl bundle [{}]:", bundleId, e);
-                throw e;
-            }
-        }
-
-        return SSLContexts.createDefault();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Consumer<HttpClientCustomizer> customize(final HttpClientBuilder builder) {
         return customizer -> customizer.customize(builder);
     }
-
 }

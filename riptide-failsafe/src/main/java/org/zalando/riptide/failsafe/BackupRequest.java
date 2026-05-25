@@ -5,9 +5,7 @@ import dev.failsafe.PolicyConfig;
 import dev.failsafe.spi.PolicyExecutor;
 import lombok.Getter;
 import org.apiguardian.api.API;
-
 import java.util.concurrent.TimeUnit;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
 @API(status = EXPERIMENTAL)
@@ -15,7 +13,9 @@ import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 public final class BackupRequest<R> implements Policy<R> {
 
     private final long delay;
+
     private final TimeUnit unit;
+
     private final PolicyConfig<R> config = new PolicyConfig<R>() {
     };
 
@@ -26,11 +26,10 @@ public final class BackupRequest<R> implements Policy<R> {
 
     @Override
     public PolicyExecutor<R> toExecutor(int policyIndex) {
-        return create(policyIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PolicyExecutor<R> create(int policyIndex) {
         return new BackupRequestExecutor<>(this, policyIndex);
     }
-
 }

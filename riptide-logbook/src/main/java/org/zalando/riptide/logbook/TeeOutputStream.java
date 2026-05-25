@@ -1,47 +1,39 @@
 package org.zalando.riptide.logbook;
 
 import lombok.AllArgsConstructor;
-
 import java.io.IOException;
 import java.io.OutputStream;
-
 import static org.zalando.fauxpas.TryWith.tryWith;
 
 @AllArgsConstructor
 final class TeeOutputStream extends OutputStream {
 
     private final OutputStream original;
+
     private final OutputStream branch;
 
     @Override
     public void write(final byte[] b) throws IOException {
-        original.write(b);
-        branch.write(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(final byte[] b, final int off, final int len) throws IOException {
-        original.write(b, off, len);
-        branch.write(b, off, len);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(final int b) throws IOException {
-        original.write(b);
-        branch.write(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flush() throws IOException {
-        original.flush();
-        branch.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        tryWith(original, branch, (ignored, ignoredToo) -> {
-            // nothing to do
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -5,14 +5,12 @@ import org.apiguardian.api.API;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.web.client.RestClientException;
-
 import javax.annotation.Nullable;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.Charset;
 import java.util.Optional;
-
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.zalando.fauxpas.TryWith.tryWith;
@@ -25,17 +23,18 @@ public abstract class HttpResponseException extends RestClientException {
     private static final int MAX_BODY_BYTES_TO_READ = 8192;
 
     private final int rawStatusCode;
+
     private final String statusText;
+
     private final HttpHeaders responseHeaders;
+
     private final byte[] responseBody;
 
     public HttpResponseException(final String message, final ClientHttpResponse response) throws IOException {
-        this(message, response.getStatusCode().value(), response.getStatusText(), response.getHeaders(),
-                extractCharset(response), tryWith(response, HttpResponseException::readFromBody));
+        this(message, response.getStatusCode().value(), response.getStatusText(), response.getHeaders(), extractCharset(response), tryWith(response, HttpResponseException::readFromBody));
     }
 
-    private HttpResponseException(final String message, final int rawStatusCode, final String statusText,
-            final HttpHeaders headers, final Charset charset, final byte[] responseBody) {
+    private HttpResponseException(final String message, final int rawStatusCode, final String statusText, final HttpHeaders headers, final Charset charset, final byte[] responseBody) {
         super(format(message, responseBody, charset, rawStatusCode, statusText, headers));
         this.rawStatusCode = rawStatusCode;
         this.statusText = statusText;
@@ -44,13 +43,12 @@ public abstract class HttpResponseException extends RestClientException {
     }
 
     private static byte[] readFromBody(final ClientHttpResponse response) throws IOException {
-        @Nullable final InputStream stream = response.getBody();
-
+        @Nullable
+        final InputStream stream = response.getBody();
         // needed for spring versions prior to 4.3.14
         if (stream == null) {
             return new byte[0];
         }
-
         final InputStream input = ByteStreams.limit(stream, MAX_BODY_BYTES_TO_READ);
         final ByteArrayOutputStream output = new ByteArrayOutputStream();
         ByteStreams.copy(input, output);
@@ -58,31 +56,26 @@ public abstract class HttpResponseException extends RestClientException {
     }
 
     private static Charset extractCharset(final ClientHttpResponse response) {
-        return Optional.ofNullable(response.getHeaders().getContentType())
-                .flatMap(EXTRACTOR::getCharset)
-                .orElse(ISO_8859_1);
+        return Optional.ofNullable(response.getHeaders().getContentType()).flatMap(EXTRACTOR::getCharset).orElse(ISO_8859_1);
     }
 
-    private static String format(final String message, final byte[] body, final Charset charset,
-            final int statusCode, final String reasonPhrase, final HttpHeaders headers) {
-        return String.format("%s: %d - %s\n%s\n%s", message, statusCode, reasonPhrase, headers,
-                new String(body, charset));
+    private static String format(final String message, final byte[] body, final Charset charset, final int statusCode, final String reasonPhrase, final HttpHeaders headers) {
+        return String.format("%s: %d - %s\n%s\n%s", message, statusCode, reasonPhrase, headers, new String(body, charset));
     }
 
     public int getRawStatusCode() {
-        return rawStatusCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStatusText() {
-        return statusText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HttpHeaders getResponseHeaders() {
-        return responseHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getResponseBody() {
-        return responseBody;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

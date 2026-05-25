@@ -6,7 +6,6 @@ import lombok.AllArgsConstructor;
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.RequestArguments;
-
 import static lombok.AccessLevel.PRIVATE;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.zalando.fauxpas.FauxPas.throwingConsumer;
@@ -19,29 +18,24 @@ public final class CompositeSpanDecorator implements SpanDecorator {
 
     @Override
     public void onRequest(final Span span, final RequestArguments arguments) {
-        decorators.forEach(decorator ->
-                decorator.onRequest(span, arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onResponse(final Span span, final RequestArguments arguments, final ClientHttpResponse response) {
-        decorators.forEach(throwingConsumer(decorator ->
-                decorator.onResponse(span, arguments, response)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(final Span span, final RequestArguments arguments, final Throwable error) {
-        decorators.forEach(decorator ->
-                decorator.onError(span, arguments, error));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SpanDecorator composite(final SpanDecorator decorator, final SpanDecorator... decorators) {
-        return composite(Lists.asList(decorator, decorators));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SpanDecorator composite(final Iterable<SpanDecorator> decorators) {
-        return new CompositeSpanDecorator(decorators);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

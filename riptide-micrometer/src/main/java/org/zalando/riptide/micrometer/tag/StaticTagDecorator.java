@@ -4,7 +4,6 @@ import io.micrometer.core.instrument.Tag;
 import lombok.AllArgsConstructor;
 import org.apiguardian.api.API;
 import org.zalando.riptide.RequestArguments;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
 @API(status = EXPERIMENTAL)
@@ -15,7 +14,6 @@ public final class StaticTagDecorator implements TagGenerator {
 
     @Override
     public Iterable<Tag> onRequest(final RequestArguments arguments) {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

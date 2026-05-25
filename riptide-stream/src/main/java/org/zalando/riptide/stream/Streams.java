@@ -6,11 +6,9 @@ import org.apiguardian.api.API;
 import org.springframework.http.MediaType;
 import org.zalando.fauxpas.ThrowingConsumer;
 import tools.jackson.databind.json.JsonMapper;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 /**
@@ -19,7 +17,7 @@ import static org.apiguardian.api.API.Status.STABLE;
  * streams from lists and arrays. The feature must be enabled by registering the {@link StreamConverter} with Riptide
  * (using {@link Streams#streamConverter(JsonMapper)} and declare a route for your stream that is calling a the stream consumer
  * as follows:
- * 
+ *
  * <pre>{@code
  * try (Http http = Http.builder().baseUrl("https://api.github.com").converter(streamConverter()).build()) {
  *     http.get("/repos/{org}/{repo}/contributors", "zalando", "riptide")
@@ -30,7 +28,7 @@ import static org.apiguardian.api.API.Status.STABLE;
  *             .get();
  * }
  * }</pre>
- * 
+ *
  * <b>Note:</b> The stream converter is an replacement to the default spring JSON converter that does not support
  * streaming, and thus should be not registered together with it.
  */
@@ -38,17 +36,18 @@ import static org.apiguardian.api.API.Status.STABLE;
 public final class Streams {
 
     public static final MediaType APPLICATION_JSON_SEQ = new MediaType("application", "json-seq");
+
     public static final MediaType APPLICATION_STREAM_JSON = new MediaType("application", "stream+json");
+
     public static final MediaType APPLICATION_X_JSON_STREAM = new MediaType("application", "x-json-stream");
 
     private Streams() {
-
     }
 
     /**
      * Creates specialized stream {@link TypeToken type token} for the given element {@link Class class type}. Used to
      * declare the expected stream response {@link TypeToken type token} in Riptide route as follows:
-     * 
+     *
      * <pre>
      *     on(...).call(streamOf(Result.class),...)
      * </pre>
@@ -58,13 +57,13 @@ public final class Streams {
      * @return stream token type.
      */
     public static <T> TypeToken<Stream<T>> streamOf(final Class<T> type) {
-        return streamOf(TypeToken.of(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates specialized stream {@link TypeToken type token} for the given element {@link TypeToken type token}. Used
      * to declare the expected stream response {@link TypeToken type token} in Riptide org.zalando.riptide.Route route} as follows:
-     * 
+     *
      * <pre>
      *     on(...).call(streamOf(resultTypeToken),...)
      * </pre>
@@ -75,21 +74,13 @@ public final class Streams {
      */
     @SuppressWarnings("serial")
     public static <T> TypeToken<Stream<T>> streamOf(final TypeToken<T> type) {
-        final TypeToken<Stream<T>> streamType = new TypeToken<Stream<T>>() {
-            // no overriding needed.
-        };
-
-        final TypeParameter<T> elementType = new TypeParameter<T>() {
-            // no overriding needed.
-        };
-
-        return streamType.where(elementType, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates {@link ThrowingConsumer stream consumer} for given {@link ThrowingConsumer element consumer}. Commonly
      * used to wrap a single entity consumer function in a stream consumer function as follows:
-     * 
+     *
      * <pre>
      *     on(...).call(streamOf(...), forEach(System.out::println))
      * </pre>
@@ -100,17 +91,7 @@ public final class Streams {
      * @return stream consumer function.
      */
     public static <I, X extends Throwable> ThrowingConsumer<Stream<I>, X> forEach(final ThrowingConsumer<I, X> consumer) {
-        return input -> {
-            if (input == null) {
-                return;
-            }
-
-            try {
-                input.forEach(consumer);
-            } finally {
-                input.close();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,7 +101,7 @@ public final class Streams {
      * @return default stream converter.
      */
     public static <T> StreamConverter<T> streamConverter() {
-        return streamConverter(new JsonMapper());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,8 +112,7 @@ public final class Streams {
      * @return stream converter with customer object mapper.
      */
     public static <T> StreamConverter<T> streamConverter(final JsonMapper mapper) {
-        return streamConverter(mapper, Arrays.asList(
-                APPLICATION_JSON_SEQ, APPLICATION_STREAM_JSON, APPLICATION_X_JSON_STREAM));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,8 +125,7 @@ public final class Streams {
      * @return stream converter with customer object mapper.
      */
     @SuppressWarnings("unchecked")
-    public static <T> StreamConverter<T> streamConverter(final JsonMapper mapper,
-            final List<MediaType> supportedMediaTypes) {
-        return new StreamConverter(mapper, supportedMediaTypes);
+    public static <T> StreamConverter<T> streamConverter(final JsonMapper mapper, final List<MediaType> supportedMediaTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

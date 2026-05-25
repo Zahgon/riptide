@@ -2,7 +2,6 @@ package org.zalando.riptide.auth;
 
 import java.nio.charset.CharsetEncoder;
 import java.util.Base64;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
 
@@ -26,7 +25,6 @@ public final class BasicAuthorizationProvider implements AuthorizationProvider {
 
     @Override
     public String get() {
-        return authorization;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

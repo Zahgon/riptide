@@ -2,9 +2,7 @@ package org.zalando.riptide.chaos;
 
 import lombok.AllArgsConstructor;
 import org.apiguardian.api.API;
-
 import java.util.concurrent.ThreadLocalRandom;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
 @API(status = EXPERIMENTAL)
@@ -15,7 +13,6 @@ public final class FixedProbability implements Probability {
 
     @Override
     public boolean test() {
-        return ThreadLocalRandom.current().nextDouble() < probability;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

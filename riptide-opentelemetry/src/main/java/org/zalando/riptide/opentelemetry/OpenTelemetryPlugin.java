@@ -23,7 +23,6 @@ import org.zalando.riptide.opentelemetry.span.HttpPathSpanDecorator;
 import org.zalando.riptide.opentelemetry.span.HttpStatusCodeSpanDecorator;
 import org.zalando.riptide.opentelemetry.span.PeerHostSpanDecorator;
 import org.zalando.riptide.opentelemetry.span.SpanDecorator;
-
 import javax.annotation.Nonnull;
 import java.io.IOException;
 import java.util.HashMap;
@@ -37,8 +36,11 @@ public class OpenTelemetryPlugin implements Plugin {
     public static final Attribute<String> OPERATION_NAME = Attribute.generate();
 
     private final OpenTelemetry telemetry;
+
     private final Tracer tracer;
+
     private final TextMapPropagator propagator;
+
     private final SpanDecorator spanDecorator;
 
     public OpenTelemetryPlugin(final SpanDecorator... decorators) {
@@ -46,14 +48,7 @@ public class OpenTelemetryPlugin implements Plugin {
     }
 
     public OpenTelemetryPlugin(final OpenTelemetry telemetry, final SpanDecorator... decorators) {
-        this(telemetry, CompositeSpanDecorator.composite(
-                new HttpMethodSpanDecorator(),
-                new HttpStatusCodeSpanDecorator(),
-                new ErrorSpanDecorator(),
-                new PeerHostSpanDecorator(),
-                new HttpPathSpanDecorator(),
-                CompositeSpanDecorator.composite(decorators)
-        ));
+        this(telemetry, CompositeSpanDecorator.composite(new HttpMethodSpanDecorator(), new HttpStatusCodeSpanDecorator(), new ErrorSpanDecorator(), new PeerHostSpanDecorator(), new HttpPathSpanDecorator(), CompositeSpanDecorator.composite(decorators)));
     }
 
     private OpenTelemetryPlugin(final OpenTelemetry telemetry, final SpanDecorator spanDecorator) {
@@ -64,44 +59,26 @@ public class OpenTelemetryPlugin implements Plugin {
     }
 
     public OpenTelemetryPlugin withSpanDecorators(final SpanDecorator... decorators) {
-        return new OpenTelemetryPlugin(telemetry, CompositeSpanDecorator.composite(decorators));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RequestExecution aroundAsync(@Nonnull final RequestExecution execution) {
-        final Context context = Context.current();
-        return arguments -> trace(context, execution, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private CompletableFuture<ClientHttpResponse> trace(
-            final Context context,
-            final RequestExecution execution,
-            final RequestArguments arguments) throws IOException {
-
-        final String operationName = arguments.getAttribute(OPERATION_NAME)
-                                              .orElse(arguments.getMethod().name());
-        final Span span = tracer.spanBuilder(operationName)
-                                .setSpanKind(SpanKind.CLIENT)
-                                .setParent(context)
-                                .startSpan();
-
+    private CompletableFuture<ClientHttpResponse> trace(final Context context, final RequestExecution execution, final RequestArguments arguments) throws IOException {
+        final String operationName = arguments.getAttribute(OPERATION_NAME).orElse(arguments.getMethod().name());
+        final Span span = tracer.spanBuilder(operationName).setSpanKind(SpanKind.CLIENT).setParent(context).startSpan();
         spanDecorator.onRequest(span, arguments);
-
         final Map<String, String> headers = new HashMap<>();
         try (final Scope ignored = context.with(span).makeCurrent()) {
             this.propagator.inject(Context.current(), headers, Map::put);
-
-            return execution.execute(arguments.withHeaders(Multimaps.forMap(headers).asMap()))
-                            .whenComplete(decorateOnResponse(span, arguments))
-                            .whenComplete(decorateOnError(span, arguments))
-                            .whenComplete((r, t) -> span.end());
+            return execution.execute(arguments.withHeaders(Multimaps.forMap(headers).asMap())).whenComplete(decorateOnResponse(span, arguments)).whenComplete(decorateOnError(span, arguments)).whenComplete((r, t) -> span.end());
         }
     }
 
-    private ThrowingBiConsumer<ClientHttpResponse, Throwable, IOException> decorateOnResponse(
-            final Span span,
-            final RequestArguments arguments) {
-
+    private ThrowingBiConsumer<ClientHttpResponse, Throwable, IOException> decorateOnResponse(final Span span, final RequestArguments arguments) {
         return (response, error) -> {
             if (response != null) {
                 spanDecorator.onResponse(span, arguments, response);
@@ -109,10 +86,7 @@ public class OpenTelemetryPlugin implements Plugin {
         };
     }
 
-    private BiConsumer<ClientHttpResponse, Throwable> decorateOnError(
-            final Span span,
-            final RequestArguments arguments) {
-
+    private BiConsumer<ClientHttpResponse, Throwable> decorateOnError(final Span span, final RequestArguments arguments) {
         return (response, error) -> {
             if (error != null) {
                 spanDecorator.onError(span, arguments, unpack(error));
@@ -122,11 +96,11 @@ public class OpenTelemetryPlugin implements Plugin {
 
     @VisibleForTesting
     static Throwable unpack(final Throwable error) {
-        return error instanceof CompletionException ? error.getCause() : error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     Tracer getTracer() {
-        return tracer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

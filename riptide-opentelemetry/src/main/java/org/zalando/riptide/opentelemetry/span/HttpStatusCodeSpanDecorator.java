@@ -5,22 +5,18 @@ import io.opentelemetry.semconv.incubating.HttpIncubatingAttributes;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.HttpResponseException;
 import org.zalando.riptide.RequestArguments;
-
 import java.io.IOException;
 
 public class HttpStatusCodeSpanDecorator implements SpanDecorator {
 
     @Override
     public void onError(Span span, RequestArguments arguments, Throwable error) {
-        if (error instanceof HttpResponseException) {
-            setStatusCode(span, ((HttpResponseException) error).getRawStatusCode());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void onResponse(Span span, RequestArguments arguments,
-                           ClientHttpResponse response) throws IOException {
-        setStatusCode(span, response.getStatusCode().value());
+    public void onResponse(Span span, RequestArguments arguments, ClientHttpResponse response) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setStatusCode(Span span, int statusCode) {

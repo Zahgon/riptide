@@ -8,7 +8,6 @@ import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.logbook.HttpResponse;
 import org.zalando.logbook.Origin;
 import org.zalando.riptide.CharsetExtractor;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.io.ByteArrayInputStream;
@@ -19,7 +18,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
-
 import static org.zalando.fauxpas.FauxPas.throwingFunction;
 import static org.zalando.fauxpas.FauxPas.throwingUnaryOperator;
 
@@ -35,53 +33,50 @@ final class RemoteResponse implements HttpResponse {
     private interface State {
 
         default State with() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         default State without() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         default State buffer() throws IOException {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         default InputStream getBody(final InputStream original) {
-            return original;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         default byte[] getBufferedBody() {
-            return new byte[0];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private final class Unbuffered implements State {
 
         @Override
         public State with() {
-            return new Offering();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public State buffer() {
-            return new Passing();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private final class Offering implements State {
 
         @Override
         public State without() {
-            return new Unbuffered();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public State buffer() throws IOException {
-            return new Buffering();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @AllArgsConstructor
@@ -95,19 +90,18 @@ final class RemoteResponse implements HttpResponse {
 
         @Override
         public State without() {
-            return new Ignoring(body);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public InputStream getBody(final InputStream original) {
-            return new ByteArrayInputStream(body);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] getBufferedBody() {
-            return body;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @AllArgsConstructor
@@ -117,70 +111,61 @@ final class RemoteResponse implements HttpResponse {
 
         @Override
         public State with() {
-            return new Buffering(body);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static final class Passing implements State {
-
     }
 
     @Override
     public HttpResponse withBody() {
-        state.updateAndGet(throwingUnaryOperator(State::with));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpResponse withoutBody() {
-        state.updateAndGet(State::without);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Origin getOrigin() {
-        return Origin.REMOTE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProtocolVersion() {
-        return "HTTP/1.1"; // TODO
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getStatus() {
-        return throwingFunction(response -> ((ClientHttpResponse)response).getStatusCode().value()).apply(response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public org.zalando.logbook.HttpHeaders getHeaders() {
-        return org.zalando.logbook.HttpHeaders.of(response.getHeaders().asMultiValueMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
     @Override
     public String getContentType() {
-        return Optional.ofNullable(response.getHeaders().getContentType())
-                .map(Objects::toString)
-                .orElse(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Charset getCharset() {
-        return Optional.ofNullable(response.getHeaders().getContentType())
-                .flatMap(EXTRACTOR::getCharset)
-                .orElse(StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getBody() {
-        return state.updateAndGet(throwingUnaryOperator(State::buffer))
-                .getBufferedBody();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ClientHttpResponse asClientHttpResponse() {
-        return new ClientHttpResponseAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final class ClientHttpResponseAdapter implements ClientHttpResponse {
@@ -188,32 +173,30 @@ final class RemoteResponse implements HttpResponse {
         @Nonnull
         @Override
         public HttpStatusCode getStatusCode() throws IOException {
-            return response.getStatusCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Nonnull
         @Override
         public String getStatusText() throws IOException {
-            return response.getStatusText();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void close() {
-            response.close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Nonnull
         @Override
         public InputStream getBody() throws IOException {
-            return state.get().getBody(response.getBody());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Nonnull
         @Override
         public HttpHeaders getHeaders() {
-            return response.getHeaders();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

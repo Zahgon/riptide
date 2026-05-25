@@ -4,12 +4,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.apiguardian.api.API;
 import org.springframework.http.HttpMethod;
 import org.zalando.riptide.RequestArguments;
-
 import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
 import static java.util.Collections.emptyList;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.springframework.http.HttpMethod.POST;
@@ -25,17 +23,7 @@ public final class MethodOverrideIdempotencyDetector implements IdempotencyDetec
 
     @Override
     public Decision test(final RequestArguments arguments, final Test root) {
-        if (arguments.getMethod() != POST) {
-            return Decision.NEUTRAL;
-        }
-
-        @Nullable final HttpMethod method = getOverride(arguments);
-
-        if (method == null) {
-            return Decision.NEUTRAL;
-        }
-
-        return root.test(arguments.withMethod(method));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
@@ -43,20 +31,16 @@ public final class MethodOverrideIdempotencyDetector implements IdempotencyDetec
         final Map<String, List<String>> headers = arguments.getHeaders();
         final String name = "X-HTTP-Method-Override";
         final List<String> overrides = headers.getOrDefault(name, emptyList());
-
-        @Nullable final String override = overrides.stream().findFirst().orElse(null);
-
+        @Nullable
+        final String override = overrides.stream().findFirst().orElse(null);
         if (override == null) {
             return null;
         }
-
         final HttpMethod method = HttpMethod.valueOf(override);
         if (validMethods.contains(method)) {
             return method;
         }
-
         log.warn("Received invalid method in {} header: \"{}\"", name, override);
         return null;
     }
-
 }

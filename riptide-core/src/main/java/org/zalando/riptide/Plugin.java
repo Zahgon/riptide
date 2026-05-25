@@ -1,10 +1,8 @@
 package org.zalando.riptide;
 
 import org.apiguardian.api.API;
-
 import java.util.Arrays;
 import java.util.List;
-
 import static org.apiguardian.api.API.Status.MAINTAINED;
 
 /**
@@ -41,7 +39,7 @@ public interface Plugin {
      * @return the new, potentially modified execution
      */
     default RequestExecution aroundAsync(final RequestExecution execution) {
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +50,7 @@ public interface Plugin {
      * @return the new, potentially modified execution
      */
     default RequestExecution aroundDispatch(final RequestExecution execution) {
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +60,7 @@ public interface Plugin {
      * @return the new, potentially modified execution
      */
     default RequestExecution aroundSerialization(final RequestExecution execution) {
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,15 +71,14 @@ public interface Plugin {
      * @return the new, potentially modified execution
      */
     default RequestExecution aroundNetwork(final RequestExecution execution) {
-        return execution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Plugin composite(final Plugin... plugins) {
-        return composite(Arrays.asList(plugins));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Plugin composite(final List<Plugin> plugins) {
-        return new CompositePlugin(plugins);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

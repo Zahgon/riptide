@@ -9,16 +9,13 @@ import org.zalando.riptide.failsafe.metrics.MetricsCircuitBreakerListener;
 final class MicrometerFailsafeFactory {
 
     private MicrometerFailsafeFactory() {
-
     }
 
-    public static CircuitBreakerListener createCircuitBreakerListener(final MeterRegistry registry,
-            final ImmutableList<Tag> defaultTags) {
-        return new MetricsCircuitBreakerListener(registry).withDefaultTags(defaultTags);
+    public static CircuitBreakerListener createCircuitBreakerListener(final MeterRegistry registry, final ImmutableList<Tag> defaultTags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CircuitBreakerListener getDefaultCircuitBreakerListener() {
-        return CircuitBreakerListener.DEFAULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

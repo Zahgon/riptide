@@ -8,7 +8,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestTemplate;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.springframework.test.web.client.MockRestServiceServer.createServer;
 
@@ -18,11 +17,12 @@ import static org.springframework.test.web.client.MockRestServiceServer.createSe
 public class RiptideTestAutoConfiguration {
 
     static final String SERVER_BEAN_NAME = "mockRestServiceServer";
+
     static final String REST_TEMPLATE_BEAN_NAME = "_mockRestTemplate";
 
     @Bean
     public static RiptidePostProcessor restClientTestPostProcessor() {
-        return new RiptidePostProcessor(TestRiptideRegistrar::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Configuration
@@ -30,16 +30,12 @@ public class RiptideTestAutoConfiguration {
 
         @Bean(name = REST_TEMPLATE_BEAN_NAME)
         RestTemplate mockRestTemplate() {
-            return new RestTemplate();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Bean(name = SERVER_BEAN_NAME)
-        MockRestServiceServer mockRestServiceServer(
-                @Qualifier(REST_TEMPLATE_BEAN_NAME) final RestTemplate restTemplate) {
-
-            return createServer(restTemplate);
+        MockRestServiceServer mockRestServiceServer(@Qualifier(REST_TEMPLATE_BEAN_NAME) final RestTemplate restTemplate) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

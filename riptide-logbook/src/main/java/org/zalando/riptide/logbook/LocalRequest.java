@@ -10,7 +10,6 @@ import org.zalando.logbook.Origin;
 import org.zalando.riptide.CharsetExtractor;
 import org.zalando.riptide.RequestArguments;
 import org.zalando.riptide.RequestArguments.Entity;
-
 import javax.annotation.Nullable;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -18,7 +17,6 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
-
 import static java.util.Collections.emptyList;
 import static org.zalando.fauxpas.FauxPas.throwingUnaryOperator;
 
@@ -35,57 +33,46 @@ final class LocalRequest implements HttpRequest {
     private interface State {
 
         default State with() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         default State without() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         default State buffer(final Entity entity, final HttpOutputMessage message) throws IOException {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         default byte[] getBody() {
-            return new byte[0];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static final class Unbuffered implements State {
 
         @Override
         public State with() {
-            return new Offering();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public State buffer(final Entity entity, final HttpOutputMessage message) throws IOException {
-            entity.writeTo(message);
-            return new Passing();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static final class Offering implements State {
 
         @Override
         public State without() {
-            return new Unbuffered();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public State buffer(
-                final Entity entity,
-                final HttpOutputMessage message) throws IOException {
-
-            final ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-            entity.writeTo(new SimpleHttpOutputMessage(
-                    message.getHeaders(),
-                    new TeeOutputStream(message.getBody(), buffer)));
-            return new Buffering(buffer.toByteArray());
+        public State buffer(final Entity entity, final HttpOutputMessage message) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @AllArgsConstructor
@@ -95,14 +82,13 @@ final class LocalRequest implements HttpRequest {
 
         @Override
         public State without() {
-            return new Ignoring(body);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] getBody() {
-            return body;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @AllArgsConstructor
@@ -112,100 +98,90 @@ final class LocalRequest implements HttpRequest {
 
         @Override
         public State with() {
-            return new Buffering(body);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static final class Passing implements State {
-
     }
 
     @Override
     public HttpRequest withBody() {
-        state.updateAndGet(State::with);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpRequest withoutBody() {
-        state.updateAndGet(State::without);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Origin getOrigin() {
-        return Origin.LOCAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getProtocolVersion() {
-        return "HTTP/1.1";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getRemote() {
-        return "localhost";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMethod() {
-        return arguments.getMethod().name();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getScheme() {
-        return arguments.getRequestUri().getScheme();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHost() {
-        return arguments.getRequestUri().getHost();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Integer> getPort() {
-        return Optional.of(arguments.getRequestUri().getPort()).filter(p -> p != -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPath() {
-        return arguments.getRequestUri().getPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getQuery() {
-        return Optional.ofNullable(arguments.getRequestUri().getQuery()).orElse("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpHeaders getHeaders() {
-        return HttpHeaders.of(arguments.getHeaders());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
     @Override
     public String getContentType() {
-        return Iterables.getFirst(
-                arguments.getHeaders().getOrDefault("Content-Type", emptyList()), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Charset getCharset() {
-        return Optional.ofNullable(getContentType())
-                .map(MediaType::parseMediaType)
-                .flatMap(EXTRACTOR::getCharset)
-                .orElse(StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void writeTo(final Entity entity, final HttpOutputMessage message) {
-        state.updateAndGet(throwingUnaryOperator(state ->
-                state.buffer(entity, message)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getBody() {
-        return state.get().getBody();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package org.zalando.riptide;
 
 import org.apiguardian.api.API;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 @API(status = STABLE)
@@ -12,7 +11,6 @@ public final class NoWildcardException extends RuntimeException {
      */
     @Override
     public Throwable fillInStackTrace() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

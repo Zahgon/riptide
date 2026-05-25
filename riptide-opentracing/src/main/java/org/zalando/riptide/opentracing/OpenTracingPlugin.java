@@ -28,7 +28,6 @@ import org.zalando.riptide.opentracing.span.HttpStatusCodeSpanDecorator;
 import org.zalando.riptide.opentracing.span.PeerSpanDecorator;
 import org.zalando.riptide.opentracing.span.ServiceLoaderSpanDecorator;
 import org.zalando.riptide.opentracing.span.SpanDecorator;
-
 import javax.annotation.CheckReturnValue;
 import javax.annotation.Nullable;
 import java.io.IOException;
@@ -36,7 +35,6 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.function.BiConsumer;
-
 import static java.util.Objects.nonNull;
 import static lombok.AccessLevel.PRIVATE;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
@@ -78,47 +76,32 @@ public final class OpenTracingPlugin implements Plugin {
     private final Attribute<Span> internalSpan = Attribute.generate();
 
     private final Tracer tracer;
+
     private final Lifecycle lifecycle;
+
     private final Activation activation;
+
     private final Injection injection;
+
     private final SpanDecorator decorator;
 
     public OpenTracingPlugin(final Tracer tracer) {
-        this(tracer,
-                Lifecycle.composite(
-                        new ExplicitSpanLifecycle(),
-                        new NewSpanLifecycle()),
-                new DefaultActivation(),
-                new DefaultInjection(),
-                CompositeSpanDecorator.composite(
-                        new CallSiteSpanDecorator(),
-                        new ComponentSpanDecorator(),
-                        new ErrorSpanDecorator(),
-                        new ErrorStackSpanDecorator(),
-                        new HttpMethodOverrideSpanDecorator(),
-                        new HttpMethodSpanDecorator(),
-                        new HttpPathSpanDecorator(),
-                        new HttpPreferSpanDecorator(),
-                        new HttpRetryAfterSpanDecorator(),
-                        new HttpStatusCodeSpanDecorator(),
-                        new PeerSpanDecorator(),
-                        new ServiceLoaderSpanDecorator()
-                ));
+        this(tracer, Lifecycle.composite(new ExplicitSpanLifecycle(), new NewSpanLifecycle()), new DefaultActivation(), new DefaultInjection(), CompositeSpanDecorator.composite(new CallSiteSpanDecorator(), new ComponentSpanDecorator(), new ErrorSpanDecorator(), new ErrorStackSpanDecorator(), new HttpMethodOverrideSpanDecorator(), new HttpMethodSpanDecorator(), new HttpPathSpanDecorator(), new HttpPreferSpanDecorator(), new HttpRetryAfterSpanDecorator(), new HttpStatusCodeSpanDecorator(), new PeerSpanDecorator(), new ServiceLoaderSpanDecorator()));
     }
 
     @CheckReturnValue
     public OpenTracingPlugin withLifecycle(final Lifecycle lifecycle) {
-        return new OpenTracingPlugin(tracer, lifecycle, activation, injection, decorator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CheckReturnValue
     public OpenTracingPlugin withActivation(final Activation activation) {
-        return new OpenTracingPlugin(tracer, lifecycle, activation, injection, decorator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CheckReturnValue
     public OpenTracingPlugin withInjection(final Injection injection) {
-        return new OpenTracingPlugin(tracer, lifecycle, activation, injection, decorator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,10 +114,8 @@ public final class OpenTracingPlugin implements Plugin {
      * @return a new {@link OpenTracingPlugin}
      */
     @CheckReturnValue
-    public OpenTracingPlugin withAdditionalSpanDecorators(final SpanDecorator first,
-            final SpanDecorator... decorators) {
-        return withSpanDecorators(decorator,
-                CompositeSpanDecorator.composite(first, decorators));
+    public OpenTracingPlugin withAdditionalSpanDecorators(final SpanDecorator first, final SpanDecorator... decorators) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,33 +128,23 @@ public final class OpenTracingPlugin implements Plugin {
      * @return a new {@link OpenTracingPlugin}
      */
     @CheckReturnValue
-    public OpenTracingPlugin withSpanDecorators(
-            final SpanDecorator decorator, final SpanDecorator... decorators) {
-        return new OpenTracingPlugin(tracer,
-                lifecycle, activation, injection,
-                CompositeSpanDecorator.composite(decorator, decorators));
+    public OpenTracingPlugin withSpanDecorators(final SpanDecorator decorator, final SpanDecorator... decorators) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RequestExecution aroundDispatch(final RequestExecution execution) {
-        return arguments -> trace(execution, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private CompletableFuture<ClientHttpResponse> trace(
-            final RequestExecution execution,
-            final RequestArguments arguments) throws IOException {
-
-        @Nullable final Span span = lifecycle.start(tracer, arguments)
-                .orElse(null);
-
+    private CompletableFuture<ClientHttpResponse> trace(final RequestExecution execution, final RequestArguments arguments) throws IOException {
+        @Nullable
+        final Span span = lifecycle.start(tracer, arguments).orElse(null);
         if (span == null) {
             return execution.execute(arguments);
         }
-
         final Scope scope = activation.activate(tracer, span);
-        return execution.execute(arguments.withAttribute(internalSpan, span))
-                .whenComplete(run(scope::close))
-                .whenComplete(run(span::finish));
+        return execution.execute(arguments.withAttribute(internalSpan, span)).whenComplete(run(scope::close)).whenComplete(run(span::finish));
     }
 
     private <T, U> BiConsumer<T, U> run(final Runnable runnable) {
@@ -182,32 +153,21 @@ public final class OpenTracingPlugin implements Plugin {
 
     @Override
     public RequestExecution aroundNetwork(final RequestExecution execution) {
-        return arguments -> inject(execution, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private CompletableFuture<ClientHttpResponse> inject(
-            final RequestExecution execution,
-            final RequestArguments arguments) throws IOException {
-
-        @Nullable final Span span = arguments.getAttribute(internalSpan)
-                .orElse(null);
-
+    private CompletableFuture<ClientHttpResponse> inject(final RequestExecution execution, final RequestArguments arguments) throws IOException {
+        @Nullable
+        final Span span = arguments.getAttribute(internalSpan).orElse(null);
         if (span == null) {
             return execution.execute(arguments);
         }
-
         decorator.onRequest(span, arguments);
-
         final SpanContext context = span.context();
-        return execution.execute(injection.inject(tracer, arguments, context))
-                .whenComplete(decorateOnResponse(span, arguments))
-                .whenComplete(decorateOnError(span, arguments));
+        return execution.execute(injection.inject(tracer, arguments, context)).whenComplete(decorateOnResponse(span, arguments)).whenComplete(decorateOnError(span, arguments));
     }
 
-    private ThrowingBiConsumer<ClientHttpResponse, Throwable, IOException> decorateOnResponse(
-            final Span span,
-            final RequestArguments arguments) {
-
+    private ThrowingBiConsumer<ClientHttpResponse, Throwable, IOException> decorateOnResponse(final Span span, final RequestArguments arguments) {
         return (response, error) -> {
             if (nonNull(response)) {
                 decorator.onResponse(span, arguments, response);
@@ -215,10 +175,7 @@ public final class OpenTracingPlugin implements Plugin {
         };
     }
 
-    private BiConsumer<ClientHttpResponse, Throwable> decorateOnError(
-            final Span span,
-            final RequestArguments arguments) {
-
+    private BiConsumer<ClientHttpResponse, Throwable> decorateOnError(final Span span, final RequestArguments arguments) {
         return (response, error) -> {
             if (nonNull(error)) {
                 decorator.onError(span, arguments, unpack(error));
@@ -228,7 +185,6 @@ public final class OpenTracingPlugin implements Plugin {
 
     @VisibleForTesting
     static Throwable unpack(final Throwable error) {
-        return error instanceof CompletionException ? error.getCause() : error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

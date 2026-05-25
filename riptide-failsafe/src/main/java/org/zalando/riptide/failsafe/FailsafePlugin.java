@@ -11,14 +11,12 @@ import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.Plugin;
 import org.zalando.riptide.RequestArguments;
 import org.zalando.riptide.RequestExecution;
-
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.function.Predicate;
-
 import static java.util.stream.Collectors.toList;
 import static lombok.AccessLevel.PRIVATE;
 import static org.apiguardian.api.API.Status.MAINTAINED;
@@ -31,7 +29,9 @@ import static org.zalando.riptide.Attributes.RETRIES;
 public final class FailsafePlugin implements Plugin {
 
     private final ImList<RequestPolicy> policies;
+
     private final ImList<TaskDecorator> decorators;
+
     private final ExecutorService executorService;
 
     public FailsafePlugin() {
@@ -39,74 +39,43 @@ public final class FailsafePlugin implements Plugin {
     }
 
     public FailsafePlugin withPolicy(final Policy<ClientHttpResponse> policy) {
-        return withPolicy(RequestPolicies.of(policy));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public FailsafePlugin withPolicy(
-            final Policy<ClientHttpResponse> policy,
-            final Predicate<RequestArguments> predicate) {
-        return withPolicy(RequestPolicies.of(policy, predicate));
+    public FailsafePlugin withPolicy(final Policy<ClientHttpResponse> policy, final Predicate<RequestArguments> predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FailsafePlugin withPolicy(final RequestPolicy policy) {
-        return new FailsafePlugin(policies.append(policy), decorators, executorService);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FailsafePlugin withExecutor(@Nullable final ExecutorService executorService) {
-        if (executorService instanceof ThreadPoolExecutor
-                && ((ThreadPoolExecutor) executorService).getCorePoolSize() == 1) {
-            log.warn("The custom executorService should have a core pool size or parallelism of at least 2 in order for timeouts to work, " +
-                    "see dev.failsafe.Failsafe documentation for more details");
-        }
-        return new FailsafePlugin(policies, decorators, executorService);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FailsafePlugin withDecorator(final TaskDecorator decorator) {
-        return new FailsafePlugin(policies, decorators.append(decorator), executorService);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RequestExecution aroundAsync(final RequestExecution execution) {
-        return arguments -> {
-            final List<Policy<ClientHttpResponse>> policies = select(arguments);
-
-            if (policies.isEmpty()) {
-                return execution.execute(arguments);
-            } else if (executorService != null) {
-              return Failsafe.with(select(arguments))
-                        .with(executorService)
-                        .getStageAsync(decorate(execution, arguments));
-            } else {
-                return Failsafe.with(select(arguments))
-                        .getStageAsync(decorate(execution, arguments));
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private ContextualSupplier<ClientHttpResponse, CompletionStage<ClientHttpResponse>> decorate(
-            final RequestExecution execution, final RequestArguments arguments) {
-
+    private ContextualSupplier<ClientHttpResponse, CompletionStage<ClientHttpResponse>> decorate(final RequestExecution execution, final RequestArguments arguments) {
         final TaskDecorator decorator = TaskDecorator.composite(decorators);
-        return decorator.decorate(context -> execution
-                .execute(withAttempts(arguments, context.getAttemptCount())));
+        return decorator.decorate(context -> execution.execute(withAttempts(arguments, context.getAttemptCount())));
     }
 
     private List<Policy<ClientHttpResponse>> select(final RequestArguments arguments) {
-        return policies.stream()
-                .filter(policy -> policy.applies(arguments))
-                .map(policy -> policy.prepare(arguments))
-                .collect(toList());
+        return policies.stream().filter(policy -> policy.applies(arguments)).map(policy -> policy.prepare(arguments)).collect(toList());
     }
 
-    private RequestArguments withAttempts(
-            final RequestArguments arguments,
-            final int attempts) {
-
+    private RequestArguments withAttempts(final RequestArguments arguments, final int attempts) {
         if (attempts == 0) {
             return arguments;
         }
-
         return arguments.withAttribute(RETRIES, attempts);
     }
-
 }

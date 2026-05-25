@@ -9,11 +9,9 @@ import org.springframework.http.HttpOutputMessage;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.AbstractHttpMessageConverter;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.io.IOException;
-
 import static jakarta.xml.soap.SOAPConstants.SOAP_1_1_PROTOCOL;
 import static java.lang.ThreadLocal.withInitial;
 import static org.springframework.http.MediaType.TEXT_XML;
@@ -34,30 +32,22 @@ public final class SOAPFaultHttpMessageConverter extends AbstractHttpMessageConv
 
     @Override
     protected boolean supports(final Class<?> type) {
-        return type == SOAPFault.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canWrite(final Class<?> type, @Nullable final MediaType mediaType) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
-    protected Object readInternal(final Class<?> type, final HttpInputMessage message)
-            throws IOException, HttpMessageNotReadableException {
-
-        try {
-            final SOAPMessage soapMessage = messageFactory.get().createMessage(null, message.getBody());
-            return soapMessage.getSOAPBody().getFault();
-        } catch (final SOAPException e) {
-            throw new HttpMessageNotReadableException(e.getMessage(), e, message);
-        }
+    protected Object readInternal(final Class<?> type, final HttpInputMessage message) throws IOException, HttpMessageNotReadableException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void writeInternal(final Object o, final HttpOutputMessage message) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

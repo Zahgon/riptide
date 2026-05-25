@@ -2,10 +2,8 @@ package org.zalando.riptide;
 
 import org.apiguardian.api.API;
 import org.springframework.web.util.UriComponentsBuilder;
-
 import javax.annotation.Nullable;
 import java.net.URI;
-
 import static com.google.common.base.Strings.nullToEmpty;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
@@ -19,41 +17,31 @@ public enum UrlResolution {
      * @see URI#resolve(URI)
      */
     RFC {
+
         @Override
         URI resolve(final URI baseUrl, final URI uri) {
-            return baseUrl.resolve(uri);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * Resolves a given relative URI by appending its path to and merging its query parameters with the given base URL.
      *
      * @see UriComponentsBuilder#pathSegment(String...)
      */
     APPEND {
+
         @Override
         URI resolve(final URI baseUrl, final URI uri) {
-            final UriComponentsBuilder builder = UriComponentsBuilder.fromUri(baseUrl);
-
-            @Nullable final String path = uri.getRawPath();
-
-            if (!nullToEmpty(path).isEmpty()) {
-                builder.path("/").path(path);
-            }
-
-            return builder
-                    .replaceQuery(uri.getRawQuery())
-                    .build()
-                    .toUri();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    ;
 
     /**
-     *
      * @param baseUrl absolute, non-empty base URL
      * @param uri non-absolute
      * @return the resolved, absolute request URI
      */
     abstract URI resolve(final URI baseUrl, final URI uri);
-
 }

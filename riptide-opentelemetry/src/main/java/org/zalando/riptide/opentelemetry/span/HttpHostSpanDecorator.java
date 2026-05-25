@@ -8,6 +8,6 @@ public class HttpHostSpanDecorator implements SpanDecorator {
 
     @Override
     public void onRequest(final Span span, final RequestArguments arguments) {
-        span.setAttribute(HttpIncubatingAttributes.HTTP_HOST, arguments.getRequestUri().getHost());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

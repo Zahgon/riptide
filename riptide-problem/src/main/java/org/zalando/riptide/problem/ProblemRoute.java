@@ -6,7 +6,6 @@ import org.springframework.http.ProblemDetail;
 import org.zalando.fauxpas.ThrowingConsumer;
 import org.zalando.riptide.Navigators;
 import org.zalando.riptide.Route;
-
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.springframework.http.MediaType.parseMediaType;
 import static org.zalando.riptide.Bindings.anyContentType;
@@ -31,14 +30,13 @@ public final class ProblemRoute {
      */
     private static final MediaType X_DASH_PROBLEM = parseMediaType("application/x-problem+json");
 
-    private static final ThrowingConsumer<ProblemDetail,  ? extends Exception> PROBLEM_CONSUMER = problem -> {
+    private static final ThrowingConsumer<ProblemDetail, ? extends Exception> PROBLEM_CONSUMER = problem -> {
         throw new ProblemResponseException(problem);
     };
 
     private static final Route PROPAGATE = problemHandling(PROBLEM_CONSUMER);
 
     private ProblemRoute() {
-
     }
 
     /**
@@ -51,7 +49,7 @@ public final class ProblemRoute {
      * @return static route for handling problems by propagating them as exceptions
      */
     public static Route problemHandling() {
-        return PROPAGATE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +61,7 @@ public final class ProblemRoute {
      * @return a route for handling problems dynamically
      */
     public static Route problemHandling(final ThrowingConsumer<ProblemDetail, ? extends Exception> consumer) {
-        return problemHandling(consumer, noRoute());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +74,7 @@ public final class ProblemRoute {
      * @return a route for handling problems dynamically
      */
     public static Route problemHandling(final Route fallback) {
-        return problemHandling(PROBLEM_CONSUMER, fallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,16 +87,7 @@ public final class ProblemRoute {
      * @param fallback the fallback route
      * @return a route for handling problems dynamically
      */
-    public static Route problemHandling(final ThrowingConsumer<ProblemDetail, ? extends Exception> consumer,
-            final Route fallback) {
-
-        final Route route = call(ProblemDetail.class, consumer);
-
-        return dispatch(contentType(),
-                on(PROBLEM).call(route),
-                on(X_DOT_PROBLEM).call(route),
-                on(X_DASH_PROBLEM).call(route),
-                anyContentType().call(fallback));
+    public static Route problemHandling(final ThrowingConsumer<ProblemDetail, ? extends Exception> consumer, final Route fallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

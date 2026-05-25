@@ -7,7 +7,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.RequestArguments;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
 @API(status = EXPERIMENTAL)
@@ -21,12 +20,7 @@ public final class LoggingRetryListener implements RetryListener {
     }
 
     @Override
-    public void onRetry(final RequestArguments arguments,
-            final ExecutionAttemptedEvent<ClientHttpResponse> event) {
-
-        if (event.getLastException() != null) {
-            logger.warn("Retrying failure", event.getLastException());
-        }
+    public void onRetry(final RequestArguments arguments, final ExecutionAttemptedEvent<ClientHttpResponse> event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

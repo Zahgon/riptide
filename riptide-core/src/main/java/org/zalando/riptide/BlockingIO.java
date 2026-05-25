@@ -5,11 +5,9 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.client.ClientHttpRequest;
 import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.http.client.ClientHttpResponse;
-
 import java.io.IOException;
 import java.net.URI;
 import java.util.concurrent.CompletableFuture;
-
 import static java.util.concurrent.CompletableFuture.completedFuture;
 
 @AllArgsConstructor
@@ -19,15 +17,6 @@ final class BlockingIO implements IO {
 
     @Override
     public CompletableFuture<ClientHttpResponse> execute(final RequestArguments arguments) throws IOException {
-        final URI uri = arguments.getRequestUri();
-        final HttpMethod method = arguments.getMethod();
-
-        final ClientHttpRequest request = requestFactory.createRequest(uri, method);
-
-        copyTo(arguments.getHeaders(), request.getHeaders().asMultiValueMap());
-        arguments.getEntity().writeTo(request);
-
-        return completedFuture(request.execute());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

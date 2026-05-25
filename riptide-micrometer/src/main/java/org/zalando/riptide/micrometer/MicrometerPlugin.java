@@ -24,10 +24,8 @@ import org.zalando.riptide.micrometer.tag.HttpStatusTagGenerator;
 import org.zalando.riptide.micrometer.tag.PeerHostnameTagGenerator;
 import org.zalando.riptide.micrometer.tag.ServiceLoaderTagGenerator;
 import org.zalando.riptide.micrometer.tag.TagGenerator;
-
 import java.io.IOException;
 import java.util.Collection;
-
 import static com.google.common.collect.ImmutableList.copyOf;
 import static io.micrometer.core.instrument.Timer.builder;
 import static lombok.AccessLevel.PRIVATE;
@@ -47,96 +45,67 @@ public final class MicrometerPlugin implements Plugin {
     public static final Attribute<Tags> TAGS = Attribute.generate();
 
     private final MeterRegistry registry;
+
     private final String metricName;
+
     private final ImmutableList<Tag> defaultTags;
+
     private final TagGenerator generator;
 
     public MicrometerPlugin(final MeterRegistry registry) {
-        this(registry,
-                "http.client.requests",
-                ImmutableList.of(),
-                TagGenerator.composite(
-                        new CallSiteTagGenerator(),
-                        new ErrorKindTagGenerator(),
-                        new HttpMethodTagGenerator(),
-                        new HttpPathTagGenerator(),
-                        new HttpStatusTagGenerator(),
-                        new PeerHostnameTagGenerator(),
-                        new ServiceLoaderTagGenerator()
-                ));
+        this(registry, "http.client.requests", ImmutableList.of(), TagGenerator.composite(new CallSiteTagGenerator(), new ErrorKindTagGenerator(), new HttpMethodTagGenerator(), new HttpPathTagGenerator(), new HttpStatusTagGenerator(), new PeerHostnameTagGenerator(), new ServiceLoaderTagGenerator()));
     }
 
     public MicrometerPlugin withMetricName(final String metricName) {
-        return new MicrometerPlugin(registry, metricName, defaultTags, generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MicrometerPlugin withDefaultTags(final Tag... defaultTags) {
-        return withDefaultTags(copyOf(defaultTags));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MicrometerPlugin withDefaultTags(final Iterable<Tag> defaultTags) {
-        return new MicrometerPlugin(registry, metricName, copyOf(defaultTags), generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public MicrometerPlugin withAdditionalTagGenerators(
-            final TagGenerator first, final TagGenerator... rest) {
-        return withAdditionalTagGenerators(Lists.asList(first, rest));
+    public MicrometerPlugin withAdditionalTagGenerators(final TagGenerator first, final TagGenerator... rest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public MicrometerPlugin withAdditionalTagGenerators(
-            final Collection<TagGenerator> generators) {
-        return withTagGenerators(TagGenerator.composite(
-                generator, TagGenerator.composite(generators)));
+    public MicrometerPlugin withAdditionalTagGenerators(final Collection<TagGenerator> generators) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public MicrometerPlugin withTagGenerators(
-            final TagGenerator generator, final TagGenerator... generators) {
-        return withTagGenerators(Lists.asList(generator, generators));
+    public MicrometerPlugin withTagGenerators(final TagGenerator generator, final TagGenerator... generators) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public MicrometerPlugin withTagGenerators(
-            final Collection<TagGenerator> generators) {
-        return new MicrometerPlugin(registry, metricName, defaultTags,
-                TagGenerator.composite(generators));
+    public MicrometerPlugin withTagGenerators(final Collection<TagGenerator> generators) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RequestExecution aroundNetwork(final RequestExecution execution) {
-        return arguments -> {
-            final Measurement measurement = new Measurement(arguments);
-
-            return execution.execute(arguments)
-                    .whenComplete(onResult(measurement::record))
-                    .whenComplete(onError(measurement::record));
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @AllArgsConstructor
     private final class Measurement {
 
         private final Sample sample = Timer.start(registry);
+
         private final RequestArguments arguments;
 
         void record(final ClientHttpResponse response) throws IOException {
-            record(() -> generator.onResponse(arguments, response));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void record(final Throwable throwable) {
-            record(() -> generator.onError(arguments, throwable));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        <X extends Exception> void record(
-                final ThrowingSupplier<Iterable<Tag>, X> tags) throws X {
-
-            final Timer timer = builder(metricName)
-                    .tags(defaultTags)
-                    .tags(generator.onRequest(arguments))
-                    .tags(tags.tryGet())
-                    .register(registry);
-
-            sample.stop(timer);
+        <X extends Exception> void record(final ThrowingSupplier<Iterable<Tag>, X> tags) throws X {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

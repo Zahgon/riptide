@@ -3,7 +3,6 @@ package org.zalando.riptide.opentracing.span;
 import io.opentracing.Span;
 import io.opentracing.log.Fields;
 import org.zalando.riptide.RequestArguments;
-
 import static java.util.Collections.singletonMap;
 
 /**
@@ -15,7 +14,6 @@ public final class ErrorMessageSpanDecorator implements SpanDecorator {
 
     @Override
     public void onError(final Span span, final RequestArguments arguments, final Throwable error) {
-        span.log(singletonMap(Fields.MESSAGE, error.getMessage()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

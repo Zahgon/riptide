@@ -10,9 +10,7 @@ import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.RequestArguments;
 import org.zalando.riptide.idempotency.IdempotencyPredicate;
-
 import java.util.function.Predicate;
-
 import static lombok.AccessLevel.PRIVATE;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
@@ -21,50 +19,44 @@ import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 public final class RetryRequestPolicy implements RequestPolicy {
 
     private final RetryPolicy<ClientHttpResponse> policy;
+
     private final Predicate<RequestArguments> predicate;
+
     private final RetryListener listener;
 
     public RetryRequestPolicy(final RetryPolicy<ClientHttpResponse> policy) {
         this(policy, new IdempotencyPredicate(), RetryListener.DEFAULT);
     }
 
-    public RetryRequestPolicy withPredicate(
-            final Predicate<RequestArguments> predicate) {
-        return new RetryRequestPolicy(policy, predicate, listener);
+    public RetryRequestPolicy withPredicate(final Predicate<RequestArguments> predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RetryRequestPolicy withListener(final RetryListener listener) {
-        return new RetryRequestPolicy(policy, predicate, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean applies(final RequestArguments arguments) {
-        return predicate.test(arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Policy<ClientHttpResponse> prepare(
-            final RequestArguments arguments) {
-
-        return RetryPolicy.builder(policy.getConfig())
-                .onFailedAttempt(new RetryListenerAdapter(listener, arguments))
-                .build();
+    public Policy<ClientHttpResponse> prepare(final RequestArguments arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     @AllArgsConstructor
-    static final class RetryListenerAdapter implements
-            EventListener<ExecutionAttemptedEvent<ClientHttpResponse>> {
+    static final class RetryListenerAdapter implements EventListener<ExecutionAttemptedEvent<ClientHttpResponse>> {
 
         private final RetryListener listener;
+
         private final RequestArguments arguments;
 
         @Override
-        public void accept(
-                final ExecutionAttemptedEvent<ClientHttpResponse> event) {
-            listener.onRetry(arguments, event);
+        public void accept(final ExecutionAttemptedEvent<ClientHttpResponse> event) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

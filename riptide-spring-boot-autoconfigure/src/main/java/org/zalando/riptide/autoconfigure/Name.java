@@ -1,14 +1,12 @@
 package org.zalando.riptide.autoconfigure;
 
 import lombok.AllArgsConstructor;
-
 import javax.annotation.Nullable;
 import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
-
 import static com.google.common.base.CaseFormat.LOWER_CAMEL;
 import static com.google.common.base.CaseFormat.LOWER_HYPHEN;
 import static com.google.common.base.CaseFormat.UPPER_CAMEL;
@@ -20,43 +18,38 @@ import static java.util.stream.Collectors.joining;
 final class Name {
 
     private final String id;
+
     private final String infix;
+
     private final Class<?>[] types;
 
     static Name name(@Nullable final String id, final Class<?>... types) {
-        return name(id, null, types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Name name(@Nullable final String id, @Nullable final String infix, final Class<?>... types) {
-        return new Name(id, infix, types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Optional<String> getId() {
-        return Optional.ofNullable(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Set<String> getAlternatives() {
-        return new LinkedHashSet<>(asList(toString(), toNormalizedString()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toString(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String toNormalizedString() {
-        if (id == null) {
-            return toString();
-        }
-
-        return toString(hyphenToCamel(id));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String toString(@Nullable final String id) {
-        final Stream<String> parts = Stream.concat(
-                Stream.of(id, infix).filter(Objects::nonNull),
-                Stream.of(types).map(Class::getSimpleName));
-
+        final Stream<String> parts = Stream.concat(Stream.of(id, infix).filter(Objects::nonNull), Stream.of(types).map(Class::getSimpleName));
         return parts.collect(collectingAndThen(joining(), this::upperToLowerCamel));
     }
 
@@ -67,5 +60,4 @@ final class Name {
     private String upperToLowerCamel(final String s) {
         return UPPER_CAMEL.to(LOWER_CAMEL, s);
     }
-
 }

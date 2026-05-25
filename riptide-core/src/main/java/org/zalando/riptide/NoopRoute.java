@@ -2,7 +2,6 @@ package org.zalando.riptide;
 
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 @API(status = STABLE)
@@ -11,13 +10,11 @@ public final class NoopRoute implements Route {
     private static final Route NOOP = new NoopRoute();
 
     private NoopRoute() {
-
     }
 
     @Override
-    public void execute(
-            final ClientHttpResponse response, final MessageReader reader) {
-        // nothing to do
+    public void execute(final ClientHttpResponse response, final MessageReader reader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -31,7 +28,6 @@ public final class NoopRoute implements Route {
      * @return a {@link Route route} that doesn't execute any meaningful logic
      */
     public static Route noop() {
-        return NOOP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

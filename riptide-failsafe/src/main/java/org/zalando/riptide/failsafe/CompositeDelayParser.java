@@ -2,7 +2,6 @@ package org.zalando.riptide.failsafe;
 
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
 import java.time.Duration;
 import java.util.Collection;
 import java.util.Objects;
@@ -15,17 +14,6 @@ final class CompositeDelayParser implements DelayParser {
 
     @Override
     public Duration parse(final String value) {
-        final Duration delay = parsers.stream()
-                .map(parser -> parser.parse(value))
-                .filter(Objects::nonNull)
-                .findFirst()
-                .orElse(null);
-
-        if (delay == null) {
-            log.warn("Received unsupported 'Retry-After' header [{}]; will ignore it", value);
-        }
-
-        return delay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

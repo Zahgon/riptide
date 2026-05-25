@@ -5,9 +5,7 @@ import io.micrometer.core.instrument.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.RequestArguments;
-
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.collectingAndThen;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.StreamSupport.stream;
@@ -20,34 +18,20 @@ final class CompositeTagGenerator implements TagGenerator {
 
     @Override
     public Iterable<Tag> onRequest(final RequestArguments arguments) {
-        return generators()
-                .map(generator -> generator.onRequest(arguments))
-                .collect(collectingAndThen(toList(), Iterables::concat));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Iterable<Tag> onResponse(
-            final RequestArguments arguments,
-            final ClientHttpResponse response) {
-
-        return generators()
-                .map(throwingFunction(generator ->
-                        generator.onResponse(arguments, response)))
-                .collect(collectingAndThen(toList(), Iterables::concat));
+    public Iterable<Tag> onResponse(final RequestArguments arguments, final ClientHttpResponse response) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Iterable<Tag> onError(
-            final RequestArguments arguments,
-            final Throwable throwable) {
-
-        return generators()
-                .map(generator -> generator.onError(arguments, throwable))
-                .collect(collectingAndThen(toList(), Iterables::concat));
+    public Iterable<Tag> onError(final RequestArguments arguments, final Throwable throwable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Stream<TagGenerator> generators() {
         return stream(generators.spliterator(), false);
     }
-
 }

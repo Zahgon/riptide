@@ -5,9 +5,10 @@ import org.springframework.http.MediaType;
 
 public class ContentTypeConverter {
 
-    private ContentTypeConverter() {}
+    private ContentTypeConverter() {
+    }
 
     public static ContentType toContentType(MediaType mediaType) {
-        return ContentType.create(mediaType.getType() + "/" + mediaType.getSubtype(), mediaType.getCharset());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

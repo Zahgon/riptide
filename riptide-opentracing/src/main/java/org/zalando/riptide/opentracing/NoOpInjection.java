@@ -7,12 +7,7 @@ import org.zalando.riptide.RequestArguments;
 final class NoOpInjection implements Injection {
 
     @Override
-    public RequestArguments inject(
-            final Tracer tracer,
-            final RequestArguments arguments,
-            final SpanContext context) {
-
-        return arguments;
+    public RequestArguments inject(final Tracer tracer, final RequestArguments arguments, final SpanContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -2,7 +2,6 @@ package org.zalando.riptide.autoconfigure;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.regex.Matcher;
@@ -15,6 +14,7 @@ final class Ratio {
     private static final Pattern PATTERN = Pattern.compile("(\\d+)(?:(?:(?: +(?:out )?+of +)|(?: */ *))?(\\d+))?");
 
     private final int amount;
+
     private final int total;
 
     // used by SnakeYAML
@@ -34,20 +34,10 @@ final class Ratio {
     }
 
     void applyTo(final BiConsumer<Integer, Integer> consumer) {
-        consumer.accept(amount, total);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Ratio valueOf(final String value) {
-        final Matcher matcher = PATTERN.matcher(value);
-
-        if (!matcher.matches()) {
-            throw new IllegalArgumentException("'" + value + "' is not a valid ratio");
-        }
-
-        final int amount = Integer.parseInt(matcher.group(1));
-        final int total = Optional.ofNullable(matcher.group(2)).map(Integer::parseInt).orElse(amount);
-
-        return new Ratio(amount, total);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

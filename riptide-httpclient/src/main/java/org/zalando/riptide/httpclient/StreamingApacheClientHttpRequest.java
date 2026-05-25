@@ -12,7 +12,6 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.StreamingHttpOutputMessage;
 import org.springframework.http.client.ClientHttpRequest;
 import org.springframework.http.client.ClientHttpResponse;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.io.IOException;
@@ -24,7 +23,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-
 import static org.springframework.http.HttpHeaders.CONTENT_ENCODING;
 
 @AllArgsConstructor
@@ -33,55 +31,48 @@ final class StreamingApacheClientHttpRequest implements ClientHttpRequest, Strea
     private final HttpHeaders headers = new HttpHeaders();
 
     private final HttpClient client;
+
     private final HttpUriRequest request;
 
     @Override
     @Nonnull
     public HttpMethod getMethod() {
-        return HttpMethod.valueOf(request.getMethod());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
     public URI getURI() {
-        try {
-            return request.getUri();
-        } catch (URISyntaxException e) {
-            throw new IllegalArgumentException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
     public Map<String, Object> getAttributes() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
     public HttpHeaders getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nonnull
     @Override
     public OutputStream getBody() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setBody(final Body body) {
-        try (StreamingHttpEntity streamingHttpEntity = new StreamingHttpEntity(body)) {
-            request.setEntity(streamingHttpEntity);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Nonnull
     public ClientHttpResponse execute() throws IOException {
-        Headers.writeHeaders(headers, request);
-        final HttpResponse response = client.executeOpen(null, request, null);
-        return new ApacheClientHttpResponse(response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @AllArgsConstructor
@@ -91,61 +82,59 @@ final class StreamingApacheClientHttpRequest implements ClientHttpRequest, Strea
 
         @Override
         public boolean isRepeatable() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isChunked() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Set<String> getTrailerNames() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public long getContentLength() {
-            return headers.getContentLength();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @Nullable
         public String getContentType() {
-            return Objects.toString(headers.getContentType());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @Nullable
         public String getContentEncoding() {
-            return headers.getFirst(CONTENT_ENCODING);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public InputStream getContent() {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void writeTo(final OutputStream stream) throws IOException {
-            body.writeTo(stream);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isStreaming() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Supplier<List<? extends Header>> getTrailers() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void close() {
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

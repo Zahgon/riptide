@@ -6,10 +6,8 @@ import lombok.AllArgsConstructor;
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.RequestArguments;
-
 import java.util.Set;
 import java.util.function.UnaryOperator;
-
 import static java.util.Collections.singleton;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
@@ -18,6 +16,7 @@ import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 public final class ErrorKindTagGenerator implements TagGenerator {
 
     private static final String ERROR_KIND = "error.kind";
+
     private static final Set<Tag> NONE = singleton(Tag.of(ERROR_KIND, "none"));
 
     private final UnaryOperator<Throwable> extractor;
@@ -27,21 +26,12 @@ public final class ErrorKindTagGenerator implements TagGenerator {
     }
 
     @Override
-    public Iterable<Tag> onResponse(
-            final RequestArguments arguments,
-            final ClientHttpResponse response) {
-
-        return NONE;
+    public Iterable<Tag> onResponse(final RequestArguments arguments, final ClientHttpResponse response) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Iterable<Tag> onError(
-            final RequestArguments arguments,
-            final Throwable throwable) {
-
-        final Throwable error = extractor.apply(throwable);
-        final String name = error.getClass().getSimpleName();
-        return singleton(Tag.of(ERROR_KIND, name));
+    public Iterable<Tag> onError(final RequestArguments arguments, final Throwable throwable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

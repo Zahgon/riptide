@@ -1,21 +1,21 @@
 package org.zalando.riptide;
 
 import org.springframework.http.client.ClientHttpResponse;
-
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-
 import static java.util.Collections.unmodifiableMap;
 import static java.util.stream.Collectors.toMap;
 
 final class DefaultRoutingTree<A> implements RoutingTree<A> {
 
     private final Navigator<A> navigator;
+
     private final Map<A, Route> routes;
+
     private final Route wildcard;
 
     DefaultRoutingTree(final Navigator<A> navigator, final List<Binding<A>> bindings) {
@@ -33,53 +33,40 @@ final class DefaultRoutingTree<A> implements RoutingTree<A> {
     }
 
     private static <A> Map<A, Route> map(final List<Binding<A>> bindings) {
-        return bindings.stream()
-                .collect(toMap(Binding::getAttribute, Binding::getRoute, (u, v) -> {
-                    throw new IllegalArgumentException(String.format("Duplicate key %s", u));
-                }, LinkedHashMap::new));
+        return bindings.stream().collect(toMap(Binding::getAttribute, Binding::getRoute, (u, v) -> {
+            throw new IllegalArgumentException(String.format("Duplicate key %s", u));
+        }, LinkedHashMap::new));
     }
 
     @Override
     public Navigator<A> getNavigator() {
-        return navigator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<A> keySet() {
-        return routes.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Route> get(final A attribute) {
-        return Optional.ofNullable(routes.get(attribute));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Route> getWildcard() {
-        return Optional.ofNullable(wildcard);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void execute(final ClientHttpResponse response, final MessageReader reader) throws Exception {
-        final Optional<Route> route = navigator.navigate(response, this);
-
-        if (route.isPresent()) {
-            try {
-                route.get().execute(response, reader);
-            } catch (final NoWildcardException e) {
-                executeWildcard(response, reader);
-            }
-        } else {
-            executeWildcard(response, reader);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void executeWildcard(final ClientHttpResponse response, final MessageReader reader) throws Exception {
         if (wildcard == null) {
             throw new NoWildcardException();
         }
-
         wildcard.execute(response, reader);
     }
-
 }

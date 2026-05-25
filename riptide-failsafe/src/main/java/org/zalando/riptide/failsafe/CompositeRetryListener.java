@@ -5,10 +5,8 @@ import lombok.AllArgsConstructor;
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.RequestArguments;
-
 import java.util.Arrays;
 import java.util.Collection;
-
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
 @API(status = EXPERIMENTAL)
@@ -22,11 +20,7 @@ public final class CompositeRetryListener implements RetryListener {
     }
 
     @Override
-    public void onRetry(final RequestArguments arguments,
-            final ExecutionAttemptedEvent<ClientHttpResponse> event) {
-
-        listeners.forEach(listener ->
-            listener.onRetry(arguments, event));
+    public void onRetry(final RequestArguments arguments, final ExecutionAttemptedEvent<ClientHttpResponse> event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

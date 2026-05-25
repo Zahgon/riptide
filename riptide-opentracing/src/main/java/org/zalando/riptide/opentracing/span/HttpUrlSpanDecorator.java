@@ -13,7 +13,6 @@ public final class HttpUrlSpanDecorator implements SpanDecorator {
 
     @Override
     public void onRequest(final Span span, final RequestArguments arguments) {
-        span.setTag(Tags.HTTP_URL, arguments.getRequestUri().toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

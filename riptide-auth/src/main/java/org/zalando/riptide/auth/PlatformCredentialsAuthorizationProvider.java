@@ -1,13 +1,11 @@
 package org.zalando.riptide.auth;
 
 import lombok.AllArgsConstructor;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkElementIndex;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static lombok.AccessLevel.PRIVATE;
@@ -30,6 +28,7 @@ import static lombok.AccessLevel.PRIVATE;
 public final class PlatformCredentialsAuthorizationProvider implements AuthorizationProvider {
 
     private final Path type;
+
     private final Path secret;
 
     public PlatformCredentialsAuthorizationProvider(final String name) {
@@ -37,13 +36,12 @@ public final class PlatformCredentialsAuthorizationProvider implements Authoriza
     }
 
     public PlatformCredentialsAuthorizationProvider(final Path directory, final String name) {
-        this(directory.resolve(name + "-token-type"),
-                directory.resolve(name + "-token-secret"));
+        this(directory.resolve(name + "-token-type"), directory.resolve(name + "-token-secret"));
     }
 
     @Override
     public String get() throws IOException {
-        return read(type) + " " + read(secret);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String read(final Path path) throws IOException {
@@ -51,5 +49,4 @@ public final class PlatformCredentialsAuthorizationProvider implements Authoriza
         checkElementIndex(0, lines.size(), "Expected at least one line in " + path);
         return lines.get(0);
     }
-
 }

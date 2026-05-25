@@ -4,9 +4,7 @@ import lombok.AllArgsConstructor;
 import org.zalando.riptide.Plugin;
 import org.zalando.riptide.RequestArguments;
 import org.zalando.riptide.RequestExecution;
-
 import java.io.IOException;
-
 import static com.google.common.net.HttpHeaders.AUTHORIZATION;
 
 @AllArgsConstructor
@@ -16,15 +14,13 @@ public final class AuthorizationPlugin implements Plugin {
 
     @Override
     public RequestExecution aroundNetwork(final RequestExecution execution) {
-        return arguments -> execution.execute(withAuthorizationIfAbsent(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RequestArguments withAuthorizationIfAbsent(final RequestArguments arguments) throws IOException {
         if (arguments.getHeaders().containsKey(AUTHORIZATION)) {
             return arguments;
         }
-
         return arguments.withHeader(AUTHORIZATION, provider.get());
     }
-
 }

@@ -6,11 +6,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.HttpResponseException;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Arrays;
-
 import static java.util.Optional.ofNullable;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 
@@ -24,21 +22,11 @@ public final class RateLimitResetDelayFunction implements ContextualSupplier<Cli
     private final DelayParser parser;
 
     public RateLimitResetDelayFunction(final Clock clock) {
-        this.parser = new CompositeDelayParser(Arrays.asList(
-                new EpochSecondsDelayParser(clock),
-                new SecondsDelayParser()
-        ));
+        this.parser = new CompositeDelayParser(Arrays.asList(new EpochSecondsDelayParser(clock), new SecondsDelayParser()));
     }
 
     @Override
     public Duration get(final ExecutionContext<ClientHttpResponse> context) {
-        return ofNullable(context)
-                .map(ExecutionContext::getLastException)
-                .filter(HttpResponseException.class::isInstance)
-                .map(HttpResponseException.class::cast)
-                .map(response -> response.getResponseHeaders().getFirst("X-RateLimit-Reset"))
-                .map(parser::parse)
-                .orElse(Duration.ofMinutes(-1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

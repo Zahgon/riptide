@@ -5,7 +5,6 @@ import com.google.gag.annotation.remark.Hack;
 import io.opentracing.Span;
 import org.springframework.web.util.UriComponentsBuilder;
 import org.zalando.riptide.RequestArguments;
-
 import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -25,17 +24,15 @@ public final class UriVariablesTagSpanDecorator implements SpanDecorator {
 
     @Override
     public void onRequest(final Span span, final RequestArguments arguments) {
-        final Map<String, String> variables = extract(arguments);
-        variables.forEach(span::setTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, String> extract(final RequestArguments arguments) {
-        @Nullable final String template = arguments.getUriTemplate();
-
+        @Nullable
+        final String template = arguments.getUriTemplate();
         if (template == null) {
             return ImmutableMap.of();
         }
-
         return extract(template, arguments.getUriVariables());
     }
 
@@ -43,14 +40,11 @@ public final class UriVariablesTagSpanDecorator implements SpanDecorator {
     private Map<String, String> extract(final String template, final List<Object> values) {
         final Map<String, String> variables = new HashMap<>(values.size());
         final Iterator<Object> iterator = values.iterator();
-
         UriComponentsBuilder.fromUriString(template).build().expand(name -> {
             final Object value = iterator.next();
             variables.put(name, String.valueOf(value));
             return value;
         });
-
         return variables;
     }
-
 }

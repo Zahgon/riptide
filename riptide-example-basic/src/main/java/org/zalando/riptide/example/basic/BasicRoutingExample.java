@@ -2,10 +2,8 @@ package org.zalando.riptide.example.basic;
 
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.Http;
-
 import java.net.URI;
 import java.util.concurrent.atomic.AtomicReference;
-
 import static org.springframework.http.HttpStatus.Series.REDIRECTION;
 import static org.springframework.http.HttpStatus.Series.SUCCESSFUL;
 import static org.zalando.riptide.Bindings.on;
@@ -42,15 +40,7 @@ public class BasicRoutingExample {
      * {@link org.zalando.riptide.problem.ProblemRoute#problemHandling()} to avoid silent failures.
      */
     public URI followRedirect(String path) throws Exception {
-        AtomicReference<URI> location = new AtomicReference<>();
-
-        http.get(path)
-                .dispatch(series(),
-                        on(REDIRECTION).call((ClientHttpResponse response) ->
-                                location.set(response.getHeaders().getLocation())))
-                .join();
-
-        return location.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,14 +55,7 @@ public class BasicRoutingExample {
      * {@link org.zalando.riptide.problem.ProblemRoute#problemHandling()} to avoid silent failures.
      */
     public <T> T fetchBody(String path, Class<T> type) throws Exception {
-        AtomicReference<T> result = new AtomicReference<>();
-
-        http.get(path)
-                .dispatch(series(),
-                        on(SUCCESSFUL).call(type, result::set))
-                .join();
-
-        return result.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,6 +63,6 @@ public class BasicRoutingExample {
      * with additional routing patterns.
      */
     public Http getHttp() {
-        return http;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

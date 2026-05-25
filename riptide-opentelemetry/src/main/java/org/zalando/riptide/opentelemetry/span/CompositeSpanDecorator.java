@@ -4,10 +4,8 @@ import io.opentelemetry.api.trace.Span;
 import lombok.AllArgsConstructor;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.RequestArguments;
-
 import java.io.IOException;
 import java.util.Arrays;
-
 import static lombok.AccessLevel.PRIVATE;
 import static org.zalando.fauxpas.FauxPas.throwingConsumer;
 
@@ -18,21 +16,20 @@ public class CompositeSpanDecorator implements SpanDecorator {
 
     @Override
     public void onRequest(Span span, RequestArguments arguments) {
-        decorators.forEach(decorator -> decorator.onRequest(span, arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void onResponse(Span span, RequestArguments arguments,
-                           ClientHttpResponse response) throws IOException {
-        decorators.forEach(throwingConsumer(decorator -> decorator.onResponse(span, arguments, response)));
+    public void onResponse(Span span, RequestArguments arguments, ClientHttpResponse response) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Span span, RequestArguments arguments, Throwable error) {
-        decorators.forEach(decorator -> decorator.onError(span, arguments, error));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SpanDecorator composite(final SpanDecorator... decorators) {
-        return new CompositeSpanDecorator(Arrays.asList(decorators));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

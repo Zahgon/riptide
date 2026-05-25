@@ -3,10 +3,8 @@ package org.zalando.riptide;
 import com.google.common.reflect.TypeToken;
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
-
 import java.io.IOException;
 import java.util.Optional;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 /**
@@ -21,9 +19,8 @@ import static org.apiguardian.api.API.Status.STABLE;
 public interface Navigator<A> {
 
     default TypeToken<A> getType() {
-        return new TypeToken<A>(getClass()) {};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Optional<Route> navigate(final ClientHttpResponse response, final RoutingTree<A> tree) throws IOException;
-
 }

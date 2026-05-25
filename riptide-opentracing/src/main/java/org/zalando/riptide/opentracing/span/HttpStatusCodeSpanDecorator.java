@@ -4,7 +4,6 @@ import io.opentracing.Span;
 import io.opentracing.tag.Tags;
 import org.springframework.http.client.ClientHttpResponse;
 import org.zalando.riptide.RequestArguments;
-
 import java.io.IOException;
 
 /**
@@ -16,7 +15,6 @@ public final class HttpStatusCodeSpanDecorator implements SpanDecorator {
 
     @Override
     public void onResponse(final Span span, final RequestArguments arguments, final ClientHttpResponse response) throws IOException {
-        span.setTag(Tags.HTTP_STATUS, response.getStatusCode().value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

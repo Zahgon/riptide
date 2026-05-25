@@ -8,6 +8,6 @@ public class HttpMethodSpanDecorator implements SpanDecorator {
 
     @Override
     public void onRequest(final Span span, final RequestArguments arguments) {
-        span.setAttribute(HttpIncubatingAttributes.HTTP_METHOD, arguments.getMethod().name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

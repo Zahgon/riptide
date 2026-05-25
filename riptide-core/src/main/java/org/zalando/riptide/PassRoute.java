@@ -3,10 +3,8 @@ package org.zalando.riptide;
 import com.google.common.io.ByteStreams;
 import org.apiguardian.api.API;
 import org.springframework.http.client.ClientHttpResponse;
-
 import java.io.IOException;
 import java.util.Optional;
-
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.zalando.fauxpas.FauxPas.throwingConsumer;
 import static org.zalando.fauxpas.TryWith.tryWith;
@@ -17,18 +15,16 @@ public final class PassRoute implements Route {
     private static final Route PASS = new PassRoute();
 
     private PassRoute() {
-
     }
 
     @Override
     public void execute(final ClientHttpResponse response, final MessageReader reader) throws IOException {
-        tryWith(response, this::exhaust);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void exhaust(final ClientHttpResponse response) throws IOException {
         // needed for spring versions prior to 4.3.14
-        Optional.ofNullable(response.getBody())
-                .ifPresent(throwingConsumer(ByteStreams::exhaust));
+        Optional.ofNullable(response.getBody()).ifPresent(throwingConsumer(ByteStreams::exhaust));
     }
 
     /**
@@ -40,7 +36,6 @@ public final class PassRoute implements Route {
      * @return a {@link Route route} that doesn't execute any meaningful logic
      */
     public static Route pass() {
-        return PASS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

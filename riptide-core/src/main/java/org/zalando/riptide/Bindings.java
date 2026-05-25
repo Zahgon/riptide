@@ -4,7 +4,6 @@ import com.google.common.reflect.TypeToken;
 import org.apiguardian.api.API;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 /**
@@ -16,11 +15,10 @@ import static org.apiguardian.api.API.Status.STABLE;
 public final class Bindings {
 
     private Bindings() {
-
     }
 
     public static <A> PartialBinding<A> on(final A attribute) {
-        return new PartialBinding<>(attribute);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,40 +35,39 @@ public final class Bindings {
      * @see #anyContentType()
      */
     public static <A> PartialBinding<A> any(final Class<A> type) {
-        return any(TypeToken.of(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates a wildcard condition for the given type. Note that this method is meant to be
      * used as a base for specialized factory methods, e.g. like {@link #anyStatus()}.
-     * 
+     *
      * @param type attribute type
      * @param <A> generic attribute type
      * @return an any condition on the given attribute type
-     * @see #any(Class) 
-     * @see #anySeries() 
-     * @see #anyStatus() 
-     * @see #anyStatusCode() 
-     * @see #anyContentType() 
+     * @see #any(Class)
+     * @see #anySeries()
+     * @see #anyStatus()
+     * @see #anyStatusCode()
+     * @see #anyContentType()
      */
     public static <A> PartialBinding<A> any(@SuppressWarnings("UnusedParameters") final TypeToken<A> type) {
-        return new PartialBinding<>(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PartialBinding<HttpStatus.Series> anySeries() {
-        return any(HttpStatus.Series.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PartialBinding<HttpStatus> anyStatus() {
-        return any(HttpStatus.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static PartialBinding<Integer> anyStatusCode() {
-        return any(Integer.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static PartialBinding<MediaType> anyContentType() {
-        return any(MediaType.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -21,7 +21,6 @@ public final class ComponentSpanDecorator implements SpanDecorator {
 
     @Override
     public void onRequest(final Span span, final RequestArguments arguments) {
-        span.setTag(Tags.COMPONENT, component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

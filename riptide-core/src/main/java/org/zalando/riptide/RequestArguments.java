@@ -3,7 +3,6 @@ package org.zalando.riptide;
 import org.apiguardian.api.API;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpOutputMessage;
-
 import javax.annotation.Nullable;
 import java.io.IOException;
 import java.net.URI;
@@ -11,7 +10,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 import static org.apiguardian.api.API.Status.STABLE;
 
 @API(status = STABLE)
@@ -22,9 +20,8 @@ public interface RequestArguments {
         void writeTo(HttpOutputMessage message) throws IOException;
 
         default boolean isEmpty() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     URI getBaseUrl();
@@ -90,7 +87,6 @@ public interface RequestArguments {
     RequestArguments withRoute(Route route);
 
     static RequestArguments create() {
-        return new DefaultRequestArguments();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
